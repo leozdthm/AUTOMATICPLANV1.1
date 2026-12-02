@@ -67,6 +67,9 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 # Golden de cálculo contra el libro del cliente (debe imprimir PASS)
 .\.venv\Scripts\python.exe tools\test_calc_golden.py
 
+# Cobertura PDF por ítem con fixture sintético (7 tests)
+.\.venv\Scripts\python.exe tools\test_pdf_coverage.py
+
 # Regenerar el golden desde el libro (solo si cambia el libro fuente)
 .\.venv\Scripts\python.exe tools\golden_extract.py
 
@@ -105,6 +108,7 @@ main.py
 | `core/auth_service.py` | Login Supabase, validación de membresía activa y vigente. |
 | `core/project_state.py` | Estado central, secciones, ítems, persistencia `.apjson`, sync a APUS/DBA. |
 | `core/pdf_engine.py` | Extracción y búsqueda de ítems del PDF de costos. |
+| `core/pdf_coverage.py` | Cobertura/precio por ítem plantilla contra los ítems del PDF; score de confianza y falsos positivos visibles. |
 | `core/cost_library.py` | Carga y búsqueda en catálogos Excel (APUS y Base de Datos). |
 | `core/calc_engine.py` | Motor puro de cálculo: ítem, sección, indirectos y bid schedule. **Fuente única de fórmulas.** |
 | `core/calculator.py` | Adaptador delgado que conserva la API histórica y delega en `calc_engine`. |
@@ -432,6 +436,9 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 
 # Golden de cálculo contra el libro del cliente
 .\.venv\Scripts\python.exe tools\test_calc_golden.py
+
+# Cobertura PDF por ítem (fixture sintético)
+.\.venv\Scripts\python.exe tools\test_pdf_coverage.py
 
 # Smoke test de exportación
 .\.venv\Scripts\python.exe tools\test_export_sections.py

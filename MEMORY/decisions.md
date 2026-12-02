@@ -63,6 +63,16 @@
 
 - **Caché del PDF:** el caché guarda `version` del parser y se invalida si el PDF es más nuevo que el caché. Los cachés viejos con formato de lista se descartan y se re-extrae. Motivo: un cambio de parser no puede quedar oculto por un caché viejo. Descartado: borrar el caché manualmente en cada actualización.
 
+## 2026-12-01 — Cobertura PDF por ítem
+
+- **Búsqueda propia en vez de `search_best`:** `core/pdf_coverage.py` puntúa todos los ítems del PDF y no reutiliza `search_best`. Motivo: `search_best` exige que todas las palabras del hint estén presentes, por lo que un falso positivo parcial desaparece en vez de marcarse. Descartado: confiar en un único resultado booleano. La consecuencia es que `found=True` solo indica “hay algún candidato con solapamiento”; la confianza real la da `match_score`.
+
+- **Score y umbral:** `match_score = 0.7 * cobertura_palabras + 0.3 * similitud_secuencia`, con bonus de `+0.1` si el hint completo aparece como frase; se recortan stopwords y se ignoran tildes/mayúsculas. `MATCH_SCORE_THRESHOLD = 0.75` separa un match confiable de uno débil. Motivo: un score bajo debe quedar visible para revisión manual, no ocultarse. Descartado: descartar candidatos parciales.
+
+- **Fixture sintético:** `tools/fixtures/coverage_sample.pdf` tiene 20 filas inventadas con precios US (`1,234.56`), ES (`1.234,56`) y enteros. Se genera con `tools/fixtures/make_coverage_pdf.py` y el test lo copia a un directorio temporal para que el caché del parser no ensucie el repo. Motivo: probar la cobertura sin depender del PDF real, que no está versionado. Estos precios **no** son precios del cliente.
+
+- **Sección sin plantilla:** `check_section_coverage` lanza `ValueError` si el `section_id` no existe en `core/templates.py`. Motivo: un error de configuración debe ser visible, no devolver una lista vacía que parezca “sin cobertura”.
+
 ## 2026-11-30 (pendientes de confirmar)
 
 - **Contrato y orden:** ¿`W9127826SA002` y `SBA27001` son fijos para todos los proyectos o deben configurarse por proyecto? Responsable: negocio/cliente.

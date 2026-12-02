@@ -24,7 +24,7 @@ No hay inyección de dependencias ni interfaces formales. Los módulos se import
 | Capa | Módulos | Debe | No debe |
 |---|---|---|---|
 | Presentación | `ui/` | Mostrar, capturar entrada, orquestar llamadas a `core/`. | Calcular fórmulas de negocio nuevas, leer Excel/PDF directamente. |
-| Dominio | `core/calc_engine.py`, `core/calculator.py` (adaptador), `core/templates.py`, `core/project_state.py` | Reglas de negocio, modelo de proyecto/sección/ítem, totales. | Depender de widgets o de rutas de UI. |
+| Dominio | `core/calc_engine.py`, `core/calculator.py` (adaptador), `core/pdf_coverage.py`, `core/templates.py`, `core/project_state.py` | Reglas de negocio, modelo de proyecto/sección/ítem, totales, cobertura de plantillas contra el PDF. | Depender de widgets o de rutas de UI. |
 | Infraestructura | `core/pdf_engine.py`, `core/cost_library.py`, `core/excel_exporter.py`, `core/excel_template_manager.py`, `core/auth_service.py` | Leer/escribir PDF, XLSX, Supabase, archivos. | Decidir reglas de negocio. |
 | Composición | `main.py`, `ui/main_window.py` | Construir objetos y conectar flujos. | Contener lógica de formato o cálculo. |
 
@@ -124,7 +124,33 @@ Reglas:
 - No guardar tokens ni credenciales en `.apjson` ni en `last_project.json`.
 - Validar rutas antes de escribir; no salir de `data/` ni del destino elegido por el usuario.
 
-## 8. Contrato de autenticación
+## 8. Contrato de cobertura PDF
+
+`core/pdf_coverage.py` cruza los ítems plantilla de una sección (`core/templates.py`) con la lista de ítems ya extraídos por `PDFEngine`.
+
+```python
+check_section_coverage(section_id, items) -> [
+    {
+        "found": bool,
+        "price": float | None,
+        "page": int | None,
+        "match_score": float,          # 0..1
+        "description_matched": str | None,
+    },
+    ...
+]
+```
+
+Reglas:
+
+- Función pura: no lee archivos, no toca UI y no escribe caché. El llamador pasa `pdf_engine.items`.
+- `found=True` significa que existe al menos un candidato con solapamiento de palabras; **no** significa que sea confiable.
+- `match_score < MATCH_SCORE_THRESHOLD (0.75)` marca un falso positivo probable para revisión manual. Nunca se descarta silenciosamente.
+- `score_match` combina cobertura de palabras, similitud de secuencia y bonus de frase; ignora tildes, mayúsculas y stopwords.
+- Si `section_id` no tiene plantilla, lanza `ValueError`.
+- No reutiliza `search_best`: su filtro “todas las palabras” ocultaría los falsos positivos parciales (ver `decisions.md`, 2026-12-01).
+
+## 9. Contrato de autenticación
 
 `core/auth_service.py`:
 
@@ -135,19 +161,19 @@ Reglas:
 
 Deuda de diseño: la decisión de acceso ocurre en el cliente. El contrato objetivo es que el servidor (RLS, función o entitlement firmado) sea la autoridad, y que el cliente solo refleje el resultado.
 
-## 9. Errores y logging
+## 10. Errores y logging
 
 - Hoy hay `except Exception: pass` en puntos críticos de exportación y UI.
 - Contrato objetivo: un único módulo de logging, errores esperados mostrados al usuario, errores inesperados registrados con contexto (módulo, operación, archivo, sección).
 - Nunca registrar tokens, contraseñas ni datos personales.
 
-## 10. Rendimiento
+## 11. Rendimiento
 
 - La carga de PDF usa hilo; la exportación es síncrona.
 - `copy_sheet_from_template` recarga el workbook por hoja.
 - Objetivo: exportación en hilo con progreso, caché de plantillas, invalidación de caché por `mtime`/hash y métricas por etapa.
 
-## 11. Evolución recomendada
+## 12. Evolución recomendada
 
 Sin reescritura total, en este orden:
 

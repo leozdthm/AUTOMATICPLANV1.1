@@ -20,6 +20,15 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - El caché del PDF ahora guarda versión del parser (`PARSE_VERSION=2`) y se invalida si el PDF cambia después de generarse. Los cachés viejos con formato de lista se descartan.
 - Diagnóstico del PDF `DATABASEPANAMA.pdf` (1214 páginas): la base tarifaria completa está en las páginas 3–45; el resto son análisis de precios unitarios. El tope de 55 páginas no pierde cobertura.
 
+### V1.1 — cobertura PDF por ítem (2026-12-01)
+
+- Se creó `core/pdf_coverage.py` con funciones puras: `score_match`, `match_template_item` y `check_section_coverage`.
+- Cada ítem plantilla devuelve `found`, `price`, `page`, `match_score` y `description_matched`.
+- La búsqueda no usa `search_best`: ese filtro exige todas las palabras y ocultaría falsos positivos. La cobertura puntúa todos los candidatos y expone los débiles con `match_score` bajo (`MATCH_SCORE_THRESHOLD = 0.75`).
+- Se creó el fixture sintético `tools/fixtures/coverage_sample.pdf` (20 filas, precios US/ES/enteros) y su generador reproducible.
+- Se creó `tools/test_pdf_coverage.py`: **7 tests OK**, valida ambas secciones fijas, formatos de precio, falso positivo visible y ausencia real de match. No usa el PDF del cliente.
+- Verificación adicional contra el PDF local `data/DATABASEPANAMA.pdf` (no versionado, 1.160 ítems): Clearing 4/4 y Site Work 5/5 con `found=True`; el ítem “SUBBASE GRANULAR” salió con score **0.40** (“MATERIAL SELECTO O SUBBASE 0.10 M @ 0.15 M”), es decir, un falso positivo señalado para revisión. El test automático no depende de este PDF.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)
@@ -77,7 +86,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 2. [x] Crear el motor puro `core/calc_engine.py` y validarlo contra el golden (PASS).
 3. [x] Conectar el motor a la UI y al exportador sin cambiar el layout del Excel (`Calculator` delega en `calc_engine`).
 4. [x] Corregir el parser del PDF: precios con separador de miles, formato ES y caché versionado.
-5. [ ] Extraer cobertura/precio del PDF por ítem y validar las 2 secciones fijas.
+5. [x] Extraer cobertura/precio del PDF por ítem y validar las 2 secciones fijas. **2026-12-01:** funciones puras + fixture sintético + 7 tests OK; corrida ad-hoc contra el PDF real local: 4/4 Clearing, 5/5 Site Work, con “SUBBASE GRANULAR” en score 0.40 para revisión.
 
 **Etapa 2 — Endurecimiento de seguridad (pendiente de retomar)**
 
@@ -146,5 +155,5 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 ## Traspaso
 
 - **Hecho:** contexto completo del código, arquitectura actual, flujo de datos, ruteo Excel, deuda técnica y hoja de ruta hacia Seguridad/Automatización/Optimización. Corregido el bug de “Site Work en blanco” por colisión de `item_id` (IDs seguros + reparación de proyectos legados + guard de UI). Creado el motor puro `core/calc_engine.py`, el extractor `tools/golden_extract.py` y el test `tools/test_calc_golden.py`; el motor reproduce el libro (Base Bid y total general exactos). `Calculator` ahora delega en el motor, por lo que UI y exportador ya lo usan sin cambiar el layout. Parser del PDF corregido (1.160 ítems) con caché versionado e invalidación por `mtime`.
-- **Mal o pendiente:** falta extraer cobertura/precio por ítem del PDF y validar las 2 secciones fijas; los esquemas especiales (Personal, Equipos, Transporte, Maquinaria, Material Obra Civil) todavía tienen sus propios totales; no hay tests en CI; el build sigue conteniendo `.env`; la validación de membresía sigue en cliente; queda pendiente alinear las 2 secciones fijas en “Nuevo Proyecto”.
-- **Siguiente paso:** cruzar los ítems del PDF contra las 2 secciones fijas (cobertura y precio), y luego unificar los totales de los esquemas especiales. La Etapa 2 (seguridad) queda pendiente de retomar después.
+- **Mal o pendiente:** la cobertura por ítem ya existe y pasa 7 tests con un PDF sintético; en la corrida real el único punto débil es “SUBBASE GRANULAR” con score 0.40, que requiere revisar el hint o el ítem; los esquemas especiales (Personal, Equipos, Transporte, Maquinaria, Material Obra Civil) todavía tienen sus propios totales; no hay tests en CI; el build sigue conteniendo `.env`; la validación de membresía sigue en cliente; queda pendiente alinear las 2 secciones fijas en “Nuevo Proyecto”.
+- **Siguiente paso:** ajustar el hint de “SUBBASE GRANULAR” o aceptar el candidato tras revisión, y luego unificar los totales de los esquemas especiales. La Etapa 2 (seguridad) queda pendiente de retomar después.
