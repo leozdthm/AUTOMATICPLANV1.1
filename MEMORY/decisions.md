@@ -63,7 +63,9 @@
 
 - **Caché del PDF:** el caché guarda `version` del parser y se invalida si el PDF es más nuevo que el caché. Los cachés viejos con formato de lista se descartan y se re-extrae. Motivo: un cambio de parser no puede quedar oculto por un caché viejo. Descartado: borrar el caché manualmente en cada actualización.
 
-## 2026-12-01 — Exportación en hilo
+## 2026-12-02 — `data/` deja de versionarse
+
+- **Datos locales, no repo:** se dejó de trackear `data/` (`git rm -r --cached data`) y se agregó `data/` a `.gitignore`. Los archivos siguen en el disco del desarrollador y en el historial anterior. Motivo: son plantillas/catálogos de cliente y `last_project.json` local; no deben viajar en el repo. Descartado: purgar el historial, porque reescribe hashes y requiere force-push. Consecuencia: un clon nuevo no trae las plantillas y debe recibirlas por instalador o copia controlada; sin `data/APUSPLANT.xlsx`, `data/BDPLANT.xlsx` y las plantillas Hato Rincón/Summit la app no exporta igual.
 
 - **Exportar sin bloquear Tk:** la exportación se ejecuta en un hilo y el resultado se entrega con `after(0, ...)`. Motivo: `openpyxl` puede tardar y congelaba la ventana. Descartado: barra de progreso granular, porque el exportador no reporta avance interno; el estado es indeterminado (“Exportando…”). Riesgo aceptado: si el usuario edita mientras exporta, el archivo puede reflejar un estado intermedio; se mitiga con el flag `_exporting` y el hábito de exportar al final.
 

@@ -68,6 +68,12 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - Si la ventana se cierra durante la exportación, el callback se descarta sin romper.
 - Verificado solo con `compileall` e import del módulo. La exportación real desde la UI **no verificada** manualmente.
 
+### 2026-12-02 — `data/` fuera del repositorio
+
+- `git rm -r --cached data` y `data/` agregado a `.gitignore`; los 6 archivos siguen locales.
+- El historial anterior conserva esos archivos; no se reescribió historia.
+- **Riesgo:** un clon nuevo no trae plantillas ni catálogos. Hay que definir instalador o entrega controlada de `data/`.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)

@@ -85,6 +85,7 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 
 Notas:
 
+- `data/` **no se versiona** desde 2026-12-02. Un clon nuevo debe recibir las plantillas/catálogos por instalador o copia controlada; sin ellas la app no exporta igual.
 - `AUTOMATICPLANT_AUTH` acepta `1/true/yes/on` para activar login. Cualquier otro valor lo desactiva.
 - `core/auth_service.py` carga `.env` y, si no existe, usa `.env.example` como fallback.
 - No hay framework de tests ni CI configurados todavía. `tools/test_export_sections.py` es un smoke test manual.
@@ -129,7 +130,7 @@ main.py
 | `ui/widgets/add_section_dialog.py` | Alta de sección y Bid Group. |
 | `ui/theme.py` | Tokens de color y fuentes. |
 | `tools/` | Scripts auxiliares de inspección, generación y smoke test. |
-| `data/` | Plantillas Excel, catálogos, PDFs de ejemplo y salidas de prueba. |
+| `data/` | Plantillas Excel, catálogos, PDFs de ejemplo y salidas de prueba. **No se versiona desde 2026-12-02**: se mantiene local y se entrega por instalador/copia controlada. |
 | `MEMORY/` | Contexto, diseño, progreso y decisiones del proyecto. |
 
 ### Secciones fijas vs. variables (requisito del cliente)

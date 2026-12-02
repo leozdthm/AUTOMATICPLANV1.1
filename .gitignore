@@ -9,6 +9,7 @@ __pycache__/
 !.env.example
 
 # --- Datos pesados o de cliente: no versionar ---
+data/
 data/*.pdf
 data/*_cache.json
 data/out*.xlsx
