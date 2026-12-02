@@ -67,6 +67,16 @@ class SectionView(ctk.CTkFrame):
                      text_color="#1E293B", anchor="w"
                      ).grid(row=0, column=0, padx=16, pady=(12, 6), sticky="w")
 
+        if not self.pdf_engine.is_loaded():
+            ctk.CTkLabel(
+                search_card,
+                text=("Sin PDF cargado: puedes agregar ítems manualmente y usar "
+                      "los catálogos. La búsqueda en la base de costos se "
+                      "habilita al cargar el PDF."),
+                font=ctk.CTkFont(size=11), text_color="#B45309",
+                anchor="w", justify="left", wraplength=760,
+            ).grid(row=0, column=0, padx=16, pady=(30, 0), sticky="w")
+
         search_row = ctk.CTkFrame(search_card, fg_color="transparent")
         search_row.grid(row=1, column=0, sticky="ew", padx=12, pady=(0, 8))
         search_row.grid_columnconfigure(0, weight=1)

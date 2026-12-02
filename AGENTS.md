@@ -361,7 +361,7 @@ Objetivo: que las tareas repetibles se ejecuten con un comando y fallen de forma
 | 1 | `item_id` se generaba con `len(items)` y colisionaba al borrar un ítem intermedio, dejando la sección en blanco (`TclError` en el `Treeview`). | `core/project_state.py`, `ui/views/section_view.py` | Alto: rompía la vista de la sección. | **Resuelto 2026-11-30**: ID seguro, `ensure_unique_item_ids()` al cargar/abrir y guard de error en UI. |
 | 2 | “Nuevo Proyecto” no fuerza las 2 secciones fijas y `ProjectState` precargaba 5 por defecto. | `ui/main_window.py`, `core/project_state.py` | Medio: puede omitirse una sección obligatoria. | **Resuelto 2026-12-01**: fijas bloqueadas, `reset_sections()`, migración y 9 tests. |
 | 3 | Los botones “Bidding Schedule” y “Breakdown” no tienen acción. | `ui/widgets/sidebar.py`, `ui/main_window.py` | Bajo/medio: funcionalidad muerta. | Pendiente |
-| 4 | No se puede abrir una sección sin PDF, aunque existan catálogos Excel. | `ui/main_window.py` | Medio: bloquea flujo alternativo. | Pendiente |
+| 4 | No se puede abrir una sección sin PDF, aunque existan catálogos Excel. | `ui/main_window.py`, `ui/views/section_view.py` | Medio: bloquea flujo alternativo. | **Resuelto 2026-12-01**: la sección abre sin PDF; se avisa en el panel y la búsqueda sigue funcionando contra catálogos APUS/Base de Datos. |
 | 5 | Contrato `W9127826SA002` y orden `SBA27001` hardcodeados. | `core/excel_exporter.py` | Alto: datos contractuales incorrectos. | Pendiente |
 | 6 | `.env` incluido en el build. | `build/main.dist/.env`, `AutomaticPlant/build/main.dist/.env` | Alto: riesgo de distribución de configuración. | Pendiente |
 | 7 | `except Exception: pass` oculta fallos de exportación/estilos. | Varios | Medio: errores silenciosos. | Pendiente |

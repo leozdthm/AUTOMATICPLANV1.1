@@ -40,6 +40,13 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - Se creó `tools/test_fixed_sections.py`: **9 tests OK** (defaults, reset, BID Options, deduplicación, bloqueo, eliminación variable, migración legada, guardado/carga y carga de plantillas).
 - Verificado: `test_fixed_sections.py`, `test_pdf_coverage.py`, `test_calc_golden.py` y `compileall` en verde. Arranque manual de la UI **no verificado**.
 
+### V1.1 — secciones sin PDF (2026-12-01)
+
+- Se quitó el bloqueo de `MainWindow._show_section`: una sección se abre aunque no haya PDF.
+- `SectionView` muestra un aviso ámbar cuando la base de costos no está cargada.
+- La búsqueda ya combinaba PDF + catálogos; ahora el flujo de catálogos (APUS/Base de Datos) queda usable sin PDF.
+- Verificado con `compileall`, `test_fixed_sections.py` y `test_export_sections.py`. La interacción manual de búsqueda sin PDF **no verificado**.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)
@@ -75,7 +82,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 13. ~~Corregir colisión de `item_id` en `core/project_state.py`.~~ **Resuelto 2026-11-30**: IDs seguros en `add_item`, reparación `ensure_unique_item_ids()` al cargar y al abrir sección, y guard para que la sección no quede en blanco.
 14. ~~Alinear las secciones fijas con el requisito del cliente.~~ **Resuelto 2026-12-01:** `FIXED_SECTIONS`, `reset_sections()`, fijas bloqueadas y no desmarcables, migración `ensure_fixed_sections()` y `tools/test_fixed_sections.py` (9 tests).
 15. Implementar o eliminar los botones “Bidding Schedule” y “Breakdown” del sidebar.
-16. Permitir trabajar con catálogos Excel aunque no haya PDF, o justificar por qué el PDF es obligatorio.
+16. ~~Permitir trabajar con catálogos Excel aunque no haya PDF.~~ **Resuelto 2026-12-01:** la sección abre sin PDF, el panel avisa y la búsqueda combina catálogos APUS/Base de Datos; el PDF solo aporta sus ítems.
 17. Mover contrato/orden del resumen oficial a configuración del proyecto.
 18. Unificar el cálculo de totales entre `Calculator`, `section_view` y `excel_exporter` para Personal, Equipos, Transporte, Maquinaria y Material Obra Civil. **Parcial 2026-11-30:** los esquemas genéricos ya pasan por `calc_engine`; los esquemas especiales siguen con sus campos propios.
 19. Eliminar módulos duplicados (`ui/views/sidebar.py`, `ui/widgets/dashboard_view.py`, `ui/widgets/project_state.py`) y carpetas basura `{core,ui...}`.
@@ -111,7 +118,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 
 - **Contrato y orden del resumen oficial:** confirmar si `W9127826SA002` y `SBA27001` son fijos para todos los proyectos o deben ser configurables. Responsable: negocio/cliente.
 - **Regla de redondeo oficial:** confirmar si AIU se redondea con `ROUNDUP`, a 2 decimales o a 4. Responsable: negocio.
-- **Alcance del PDF:** confirmar si el PDF es obligatorio o si se debe permitir presupuestar solo con catálogos Excel. Responsable: producto.
+- **Alcance del PDF:** ~~confirmar si el PDF es obligatorio~~ **Resuelto 2026-12-01:** el PDF no es requisito para abrir/editar secciones; los catálogos Excel son fuente alternativa. El PDF sigue siendo la fuente principal para las plantillas.
 - **Distribución del ejecutable:** confirmar si el `.env` del build es intencional y quién recibe la app. Responsable: negocio/desarrollo.
 - **Fuente de verdad de totales:** confirmar si Personal/Equipos/Transporte deben alimentar `Calculator` o mantener su propio subtotal. Responsable: negocio.
 
@@ -127,7 +134,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 
 - **Comportamiento:** el sidebar muestra 2 secciones al iniciar, pero `ProjectState` tiene 5.
   **Causa:** las 2 del sidebar (`Clearing & Grubbing`, `Site Work`) son las **fijas por requisito del cliente**, así que el sidebar es correcto. `ProjectState.DEFAULT_SECTIONS` precarga además 3 variables de referencia (`Vertical Construction`, `Design After Award`, `Interiors Package`), y el diálogo “Nuevo Proyecto” hoy permite desmarcar las fijas.
-  **Solución:** pendiente. Forzar las 2 fijas (preseleccionadas, bloqueadas, `locked=True`) y dejar las demás como opcionales. No “arreglar” el sidebar: su comportamiento inicial es intencional.
+  **Solución aplicada 2026-12-01:** `FIXED_SECTIONS` + `DEFAULT_SECTIONS` solo con las 2 fijas; “Nuevo Proyecto” las fuerza y bloquea; `reset_sections()`/`ensure_fixed_sections()` mantienen la regla. Ver `tools/test_fixed_sections.py`.
 
 - **Error:** los botones “Bidding Schedule” y “Breakdown” no responden.
   **Causa:** `MainWindow._navigate` no maneja los targets `bidding_schedule` ni `breakdown`.
@@ -135,7 +142,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 
 - **Error:** no se puede abrir una sección sin PDF cargado.
   **Causa:** `_show_section` exige `pdf_engine.is_loaded()` incluso si hay catálogos Excel.
-  **Solución:** pendiente. Permitir catálogos como fuente alternativa o mostrar un mensaje más preciso.
+  **Solución aplicada 2026-12-01:** se quitó el bloqueo en `_show_section`; `SectionView` avisa cuando no hay PDF y la búsqueda sigue usando catálogos APUS/Base de Datos.
 
 - **Error:** el resumen oficial muestra contrato y orden fijos.
   **Causa:** valores hardcodeados en `_build_resumen_oficial`.

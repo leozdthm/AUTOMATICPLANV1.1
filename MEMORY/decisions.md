@@ -63,6 +63,10 @@
 
 - **Caché del PDF:** el caché guarda `version` del parser y se invalida si el PDF es más nuevo que el caché. Los cachés viejos con formato de lista se descartan y se re-extrae. Motivo: un cambio de parser no puede quedar oculto por un caché viejo. Descartado: borrar el caché manualmente en cada actualización.
 
+## 2026-12-01 — Secciones sin PDF
+
+- **PDF no obligatorio para editar:** una sección se abre aunque `PDFEngine` no tenga ítems. Motivo: los catálogos `APUSPLANT.xlsx` y `BDPLANT.xlsx` ya alcanzan para presupuestar y el bloqueo impedía un flujo válido. Descartado: mantener el PDF como requisito duro. Consecuencia: `SectionView` muestra un aviso y la búsqueda simplemente omite los resultados del PDF; las plantillas se siguen cargando solo cuando hay PDF.
+
 ## 2026-12-01 — Secciones fijas obligatorias
 
 - **Modelo de secciones:** `ProjectState` ya no precarga variables. `DEFAULT_SECTIONS` contiene solo `Clearing & Grubbing` (1.0) y `Site Work` (2.0), ambas `locked=True`. Motivo: son requisito del cliente y deben existir en toda licitación. Descartado: dejar 3 variables “de referencia” que el usuario podía confundir con obligatorias.

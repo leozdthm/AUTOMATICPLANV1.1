@@ -148,10 +148,6 @@ class MainWindow(ctk.CTk):
         self.current_view.grid(row=1, column=0, sticky="nsew")
 
     def _show_section(self, section_id: str):
-        if not self.pdf_engine.is_loaded():
-            messagebox.showwarning("Base de datos requerida",
-                "Por favor carga el PDF de la Base de Datos de Costos Directos primero.")
-            return
         self._clear_content()
         section = self.project.get_section(section_id)
         if not section:
