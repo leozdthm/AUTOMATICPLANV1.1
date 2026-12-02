@@ -63,6 +63,10 @@
 
 - **Caché del PDF:** el caché guarda `version` del parser y se invalida si el PDF es más nuevo que el caché. Los cachés viejos con formato de lista se descartan y se re-extrae. Motivo: un cambio de parser no puede quedar oculto por un caché viejo. Descartado: borrar el caché manualmente en cada actualización.
 
+## 2026-12-01 — Exportación en hilo
+
+- **Exportar sin bloquear Tk:** la exportación se ejecuta en un hilo y el resultado se entrega con `after(0, ...)`. Motivo: `openpyxl` puede tardar y congelaba la ventana. Descartado: barra de progreso granular, porque el exportador no reporta avance interno; el estado es indeterminado (“Exportando…”). Riesgo aceptado: si el usuario edita mientras exporta, el archivo puede reflejar un estado intermedio; se mitiga con el flag `_exporting` y el hábito de exportar al final.
+
 ## 2026-12-01 — Contrato y orden configurables
 
 - **Datos contractuales en el proyecto:** `contract_number` y `order_ref` pasan de constantes del exportador a campos de `ProjectState`, editables en “Parámetros” y persistidos en `.apjson`. Motivo: el resumen oficial no debe exigir tocar código ni recompilar para cambiar de contrato. Descartado: hardcodear el valor del libro (`W9127826SA003`/`SBH25002`), porque no está confirmado que aplique a todos los proyectos. Los defaults siguen siendo `W9127826SA002`/`SBA27001` para no alterar exportaciones existentes.

@@ -61,6 +61,13 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - `core/excel_exporter.py`: los 3 fallbacks a hoja genérica (catálogo, plantilla Hato Rincón y MAT CAMPAMENT) registran la sección y la plantilla que fallaron.
 - Verificado: `test_export_sections.py` genera las 6 hojas sin el `AttributeError` previo; `test_calc_golden.py` PASS; `compileall` OK.
 
+### V1.1 — exportación sin congelar la UI (2026-12-01)
+
+- `MainWindow._export_excel` ejecuta `export_to_excel` en un hilo `daemon`, muestra “⏳ Exportando Excel...” en la barra superior y vuelve al hilo de Tk con `after` para el mensaje final.
+- Un flag `_exporting` evita dobles clics y exportaciones concurrentes.
+- Si la ventana se cierra durante la exportación, el callback se descarta sin romper.
+- Verificado solo con `compileall` e import del módulo. La exportación real desde la UI **no verificada** manualmente.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)
@@ -104,7 +111,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 
 ### Optimización
 
-21. Exportar en hilo con progreso para no congelar la UI.
+21. ~~Exportar en hilo con progreso para no congelar la UI.~~ **Resuelto 2026-12-01:** `_export_excel` corre `export_to_excel` en un hilo, muestra “Exportando…” y vuelve al hilo de Tk con `after`; falta probarlo manualmente.
 22. Cachear plantillas Excel y evitar `load_workbook` repetido en `copy_sheet_from_template`.
 23. ~~Invalidar el caché del PDF por `mtime` o hash.~~ **Resuelto 2026-11-30:** el caché guarda `version` del parser y se invalida por `mtime` del PDF; los cachés viejos tipo lista se descartan.
 24. Medir y documentar tiempos de arranque, búsqueda y exportación.

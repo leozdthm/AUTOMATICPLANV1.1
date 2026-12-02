@@ -336,6 +336,9 @@ class MainWindow(ctk.CTk):
         if self.project.is_empty():
             messagebox.showinfo("Exportar", "No hay datos para exportar.")
             return
+        if getattr(self, "_exporting", False):
+            messagebox.showinfo("Exportar", "Ya se está generando un archivo Excel.")
+            return
         nombre = self.project.project_number or "proyecto"
         path = filedialog.asksaveasfilename(
             defaultextension=".xlsx",
@@ -344,14 +347,41 @@ class MainWindow(ctk.CTk):
             title="Exportar a Excel")
         if not path:
             return
-        try:
-            # Export every section configured in the project, including empty ones.
-            section_ids = [section.get('id') for section in self.project.sections]
-            export_to_excel(self.project, self.calculator, path, section_ids=section_ids)
-            message = f"Archivo guardado en:\n{path}"
-            messagebox.showinfo("Excel generado", message)
-        except Exception as e:
-            messagebox.showerror("Error al exportar", str(e))
+
+        # Exportar en segundo plano para no congelar la ventana.
+        self._exporting = True
+        previous_status = self.lbl_pdf_status.cget("text")
+        previous_color = self.lbl_pdf_status.cget("text_color")
+        self.lbl_pdf_status.configure(text="⏳ Exportando Excel...", text_color="#6B7280")
+        section_ids = [section.get('id') for section in self.project.sections]
+        project = self.project
+        calculator = self.calculator
+
+        def _finish(error):
+            self._exporting = False
+            try:
+                self.lbl_pdf_status.configure(text=previous_status,
+                                              text_color=previous_color)
+            except Exception:
+                pass
+            if error is None:
+                messagebox.showinfo("Excel generado", f"Archivo guardado en:\n{path}")
+            else:
+                messagebox.showerror("Error al exportar", str(error))
+
+        def _worker():
+            error = None
+            try:
+                export_to_excel(project, calculator, path, section_ids=section_ids)
+            except Exception as exc:
+                error = exc
+            try:
+                self.after(0, lambda: _finish(error))
+            except Exception:
+                # La ventana pudo cerrarse durante la exportación.
+                pass
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     def _on_totals_change(self):
         if hasattr(self.current_view, 'refresh_totals'):

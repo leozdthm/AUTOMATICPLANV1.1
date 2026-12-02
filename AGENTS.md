@@ -372,7 +372,7 @@ Objetivo: que las tareas repetibles se ejecuten con un comando y fallen de forma
 | 9 | Ruteo de secciones por label, no por clave explícita. | `core/excel_exporter.py` | Medio: frágil ante renombres. | Pendiente |
 | 10 | Totales de Personal/Equipos/Maquinaria no siempre coinciden con `Calculator`. | `ui/views/section_view.py`, `core/excel_exporter.py` | Alto: posible descuadre. | **Parcial 2026-11-30**: esquemas genéricos ya usan `calc_engine`; faltan los especiales. |
 | 11 | Módulos duplicados y carpetas basura. | `ui/views/sidebar.py`, `ui/widgets/dashboard_view.py`, `ui/widgets/project_state.py`, `{core,ui...}` | Bajo: confusión. | Pendiente |
-| 12 | Exportación síncrona en el hilo de UI. | `ui/main_window.py` | Medio: congelamiento. | Pendiente |
+| 12 | Exportación síncrona en el hilo de UI. | `ui/main_window.py` | Medio: congelamiento. | **Resuelto 2026-12-01**: exportación en hilo con estado “Exportando…” y guard para evitar doble clic; el resultado vuelve con `after`. Interacción manual **no verificada**. |
 | 13 | Sin tests ni CI. | Repo | Alto: regresiones. | **Parcial 2026-11-30**: golden de cálculo + smoke de exportación; falta CI. |
 | 14 | Sin refresh/logout/expiración proactiva de sesión. | `core/auth_service.py` | Medio: UX y seguridad. | Pendiente |
 | 15 | `CostLibrary` y plantillas Excel se cargan desde rutas relativas. | `core/project_state.py`, `core/excel_exporter.py` | Medio: falla si cambia el cwd. | Documentado |
