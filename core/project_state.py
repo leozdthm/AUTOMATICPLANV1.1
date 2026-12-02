@@ -195,7 +195,12 @@ class ProjectState:
         if section_id not in self.items:
             self.items[section_id] = []
 
-        item_id = f"{section_id}_item_{len(self.items[section_id])}"
+        existing_ids = {it.get("item_id") for it in self.items[section_id] if it.get("item_id")}
+        counter = len(self.items[section_id])
+        item_id = f"{section_id}_item_{counter}"
+        while item_id in existing_ids:
+            counter += 1
+            item_id = f"{section_id}_item_{counter}"
         
         # Construimos el diccionario estandarizado
         catalog_record = self.lookup_cost(item.get("description"))
@@ -387,6 +392,32 @@ class ProjectState:
         items = self.items.get(section_id, [])
         self.items[section_id] = [i for i in items if i["item_id"] != item_id]
 
+    def ensure_unique_item_ids(self) -> int:
+        """Repara IDs de ítem duplicados o vacíos dentro de cada sección.
+
+        Proyectos guardados con versiones anteriores pueden tener choques de
+        `item_id` (el ID se generaba con `len(items)`). Un ID duplicado rompe
+        el `Treeview` al abrir la sección. Retorna cuántos IDs se corrigieron.
+        """
+        fixed = 0
+        for section_id, items in self.items.items():
+            existing_ids = {it.get("item_id") for it in items if it.get("item_id")}
+            used = set()
+            for item in items:
+                item_id = item.get("item_id")
+                if not item_id or item_id in used:
+                    counter = len(items)
+                    new_id = f"{section_id}_item_{counter}"
+                    while new_id in existing_ids or new_id in used:
+                        counter += 1
+                        new_id = f"{section_id}_item_{counter}"
+                    item["item_id"] = new_id
+                    existing_ids.add(new_id)
+                    item_id = new_id
+                    fixed += 1
+                used.add(item_id)
+        return fixed
+
     def get_items(self, section_id: str) -> list:
         return self.items.get(section_id, [])
 
@@ -443,6 +474,9 @@ class ProjectState:
             self.pdf_path = data.get("pdf_path", "")
             self.templates_loaded = data.get("templates_loaded", False)
             self._section_counter = data.get("_section_counter", max(3, len(self.sections) + 1))
+            fixed = self.ensure_unique_item_ids()
+            if fixed:
+                print(f"[ProjectState] Reparados {fixed} item_id duplicados al cargar.")
             return True
         except Exception as e:
             print(f"[ProjectState] Error al cargar: {e}")

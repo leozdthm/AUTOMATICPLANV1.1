@@ -1,8 +1,14 @@
+import os
+import sys
+
+# Permite ejecutar el script desde la raíz del proyecto:
+#   .\.venv\Scripts\python.exe tools\test_export_sections.py
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from core.project_state import ProjectState
 from core.calculator import Calculator
 from core.excel_exporter import export_to_excel
 from openpyxl import load_workbook
-import os
 
 p = ProjectState()
 # Replace default sections with the three the user mentioned

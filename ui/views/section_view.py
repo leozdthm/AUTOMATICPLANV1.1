@@ -4,6 +4,19 @@ ui/views/section_view.py — tema claro
 import customtkinter as ctk
 from tkinter import ttk, messagebox
 import threading
+import traceback
+
+
+def _to_float(value, default=0.0):
+    """Convierte a float de forma segura (acepta '1,5', ' 2 ', None, etc.)."""
+    try:
+        if isinstance(value, str):
+            value = value.replace(",", ".").strip()
+        if value == "":
+            return default
+        return float(value)
+    except (TypeError, ValueError):
+        return default
 
 
 class SectionView(ctk.CTkFrame):
@@ -19,8 +32,17 @@ class SectionView(ctk.CTkFrame):
         self._search_job = None
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(2, weight=1)
+        # Repara IDs duplicados heredados antes de poblar la tabla.
+        try:
+            self.state.ensure_unique_item_ids()
+        except Exception:
+            traceback.print_exc()
         self._build()
-        self._refresh_table()
+        try:
+            self._refresh_table()
+        except Exception as exc:
+            traceback.print_exc()
+            self._report_refresh_error(exc)
 
     def _build(self):
         # Encabezado
@@ -149,6 +171,18 @@ class SectionView(ctk.CTkFrame):
                      text="🔒 Los ítems de plantilla no se pueden eliminar.",
                      font=ctk.CTkFont(size=11), text_color="#94A3B8"
                      ).pack(side="left", padx=16)
+
+    def _report_refresh_error(self, exc):
+        """Muestra el fallo en la propia sección en vez de dejarla en blanco."""
+        try:
+            ctk.CTkLabel(
+                self,
+                text=f"⚠ No se pudieron mostrar todos los ítems de esta sección: {exc}",
+                font=ctk.CTkFont(size=12), text_color="#DC2626", anchor="w",
+                wraplength=900,
+            ).grid(row=3, column=0, sticky="ew", padx=24, pady=(0, 8))
+        except Exception:
+            traceback.print_exc()
 
     def _get_section_schema(self):
         label_upper = (self.section.get('label') or '').upper()
@@ -403,9 +437,19 @@ class SectionView(ctk.CTkFrame):
         total_cd = total_final = 0
         schema = self._get_section_schema()
         for item in items:
-            calc = self.calculator.calc_item(item.get("unit_cost",0), item.get("quantity",0))
+            unit_cost = _to_float(item.get("unit_cost", 0))
+            quantity = _to_float(item.get("quantity", 0))
+            calc = self.calculator.calc_item(
+                unit_cost,
+                quantity,
+                final_override=item.get("final_override"),
+                aiu_pct=item.get("aiu_pct"),
+                fin_pct=item.get("fin_pct"),
+                loan_rate=item.get("loan_rate"),
+                loan_months=item.get("months"),
+            )
             total_cd    += calc["c_directo"]
-            total_final += calc["subtotal"]
+            total_final += calc["final"]
             tipo = "🔒 Plantilla" if item.get("is_template") else "Adicional"
 
             if schema == 'mat':
@@ -520,8 +564,8 @@ class SectionView(ctk.CTkFrame):
                 ))
             else:
                 self.tree.insert("", "end", iid=item["item_id"], values=(
-                    item["description"], item.get("unit",""),
-                    f"{item.get('quantity',0):,.2f}", f"${item.get('unit_cost',0):,.2f}",
+                    item.get("description", ""), item.get("unit", ""),
+                    f"{quantity:,.2f}", f"${unit_cost:,.2f}",
                     f"${calc['c_directo']:,.2f}", f"${calc['aiu_val']:,.2f}",
                     f"${calc['subtotal']:,.2f}", tipo,
                 ))

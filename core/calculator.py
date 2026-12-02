@@ -1,49 +1,67 @@
+"""Adaptador de cálculo para la UI y el exportador.
+
+La logica de negocio vive en ``core/calc_engine.py``. Esta clase conserva la
+API historica (``calc_item``, ``calc_section_totals``, ``calc_project_totals``)
+para no romper llamadas existentes, pero delega todo en el motor unico.
+"""
+
+from core.calc_engine import calc_item as _engine_calc_item
+from core.calc_engine import calc_section as _engine_calc_section
+
+
 class Calculator:
     def __init__(self, aiu_pct: float = 0.15, fin_pct: float = 0.5,
-                 loan_rate: float = 0.015, loan_months: int = 4):
+                 loan_rate: float = 0.015, loan_months: int = 4,
+                 trm: float = 1.0):
         self.aiu_pct = aiu_pct
         self.fin_pct = fin_pct
         self.loan_rate = loan_rate
         self.loan_months = loan_months
+        self.trm = trm
 
-    def calc_item(self, unit_cost: float, quantity: float) -> dict:
-        c_directo = round(unit_cost * quantity, 4)
-        aiu_val = round(c_directo * self.aiu_pct, 4)
-        fin_base = round(c_directo * self.fin_pct, 4)
-        fin_cost = round(fin_base * self.loan_rate * self.loan_months, 4)
-        subtotal = round(c_directo + aiu_val + fin_cost, 4)
+    def calc_item(self, unit_cost: float, quantity: float,
+                  final_override: float | None = None,
+                  aiu_pct: float | None = None,
+                  fin_pct: float | None = None,
+                  loan_rate: float | None = None,
+                  loan_months: int | None = None) -> dict:
+        """Calcula un item con los parametros del proyecto.
 
+        Los argumentos opcionales permiten que un item puntual use otra tasa,
+        otro porcentaje de financiacion o un precio final manual.
+        """
+        result = _engine_calc_item(
+            unit_cost,
+            quantity,
+            aiu_pct=self.aiu_pct if aiu_pct is None else aiu_pct,
+            fin_pct=self.fin_pct if fin_pct is None else fin_pct,
+            loan_rate=self.loan_rate if loan_rate is None else loan_rate,
+            months=self.loan_months if loan_months is None else loan_months,
+            trm=self.trm,
+            final_override=final_override,
+        )
         return {
             "unit_cost": unit_cost,
             "quantity": quantity,
-            "c_directo": c_directo,
-            "aiu_val": aiu_val,
-            "fin_base": fin_base,
-            "fin_cost": fin_cost,
-            "subtotal": subtotal
+            **result,
         }
 
     def calc_section_totals(self, items: list) -> dict:
-        total_cd = 0
-        total_aiu = 0
-        total_fin = 0
-        total_final = 0
-
-        for item in items:
-            calc = self.calc_item(
-                item.get("unit_cost", 0),
-                item.get("quantity", 0)
-            )
-            total_cd += calc["c_directo"]
-            total_aiu += calc["aiu_val"]
-            total_fin += calc["fin_cost"]
-            total_final += calc["subtotal"]
-
+        """Totales de una seccion. Respeta overrides por item del motor."""
+        result = _engine_calc_section(
+            items,
+            aiu_pct=self.aiu_pct,
+            fin_pct=self.fin_pct,
+            loan_rate=self.loan_rate,
+            loan_months=self.loan_months,
+            trm=self.trm,
+        )
+        totals = result["totals"]
         return {
-            "total_cd": round(total_cd, 2),
-            "total_aiu": round(total_aiu, 2),
-            "total_fin": round(total_fin, 2),
-            "total_final": round(total_final, 2)
+            "total_cd": round(totals["cd"], 2),
+            "total_aiu": round(totals["aiu"], 2),
+            "total_fin": round(totals["fin"], 2),
+            "total_final": round(totals["final"], 2),
         }
 
     def calc_project_totals(self, sections: dict) -> dict:
@@ -70,7 +88,7 @@ class Calculator:
         }
 
     def update_params(self, aiu_pct=None, fin_pct=None,
-                      loan_rate=None, loan_months=None):
+                      loan_rate=None, loan_months=None, trm=None):
         if aiu_pct is not None:
             self.aiu_pct = aiu_pct
         if fin_pct is not None:
@@ -79,3 +97,5 @@ class Calculator:
             self.loan_rate = loan_rate
         if loan_months is not None:
             self.loan_months = loan_months
+        if trm is not None:
+            self.trm = trm

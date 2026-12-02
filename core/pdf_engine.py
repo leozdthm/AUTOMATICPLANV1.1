@@ -4,6 +4,10 @@ import os
 import re
 import unicodedata
 
+# Version del parser. Se guarda en el cache: si cambia, el cache viejo se ignora
+# y se vuelve a extraer el PDF (invalida caches de versiones anteriores).
+PARSE_VERSION = 2
+
 
 def _normalizar(texto: str) -> str:
     """Quita tildes y pasa a minusculas para comparaciones flexibles."""
@@ -11,6 +15,44 @@ def _normalizar(texto: str) -> str:
     texto = unicodedata.normalize('NFKD', texto)
     texto = ''.join(c for c in texto if not unicodedata.combining(c))
     return texto
+
+
+def _parse_precio(texto: str) -> float | None:
+    """Convierte un precio del PDF a float.
+
+    Soporta formato US (``1,234.56``), formato ES (``1.234,56``) y enteros.
+    El separador decimal es el ultimo que aparece; el otro es de miles.
+    """
+    if not texto:
+        return None
+    s = texto.strip().replace(' ', '')
+    s = s.replace('U$', '').replace('$', '').replace('B/.', '')
+    if not s or not s[0].isdigit():
+        return None
+
+    dots = s.count('.')
+    commas = s.count(',')
+
+    if dots and commas:
+        if s.rfind('.') > s.rfind(','):
+            s = s.replace(',', '')
+        else:
+            s = s.replace('.', '').replace(',', '.')
+    elif commas:
+        parts = s.split(',')
+        # "1,234" -> miles; "12,50" -> decimal.
+        if len(parts) == 2 and len(parts[1]) == 3 and 1 <= len(parts[0]) <= 3:
+            s = s.replace(',', '')
+        else:
+            s = s.replace(',', '.')
+    elif dots > 1:
+        # "1.234.567" -> miles.
+        s = s.replace('.', '')
+
+    try:
+        return float(s)
+    except ValueError:
+        return None
 
 
 class PDFEngine:
@@ -23,19 +65,35 @@ class PDFEngine:
         self.pdf_path = pdf_path
         self.cache_path = pdf_path.replace(".pdf", "_cache.json")
 
-        if os.path.exists(self.cache_path):
+        if self._cache_is_valid():
             try:
                 with open(self.cache_path, 'r', encoding='utf-8') as f:
                     data = json.load(f)
-                if isinstance(data, list) and len(data) > 0:
-                    self.items = data
-                    if progress_callback:
-                        progress_callback(f"Cache cargado — {len(self.items)} items", 1.0)
-                    return True
-            except:
-                os.remove(self.cache_path)
+                self.items = data["items"]
+                if progress_callback:
+                    progress_callback(f"Cache cargado — {len(self.items)} items", 1.0)
+                return True
+            except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
+                print(f"[PDFEngine] Cache invalido, se re-extrae: {exc}")
 
         return self._extract_from_pdf(progress_callback)
+
+    def _cache_is_valid(self) -> bool:
+        if not self.cache_path or not os.path.exists(self.cache_path):
+            return False
+        try:
+            with open(self.cache_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                return False
+            if data.get("version") != PARSE_VERSION:
+                return False
+            if not isinstance(data.get("items"), list) or not data["items"]:
+                return False
+            # Invalida si el PDF cambio despues de generar el cache.
+            return os.path.getmtime(self.cache_path) >= os.path.getmtime(self.pdf_path)
+        except (OSError, json.JSONDecodeError):
+            return False
 
     def _extract_from_pdf(self, progress_callback=None) -> bool:
         try:
@@ -51,11 +109,11 @@ class PDFEngine:
             UNIDADES = sorted(UNIDADES, key=len, reverse=True)
             UNIDADES_PATRON = '|'.join(re.escape(u) for u in UNIDADES)
 
+            # Descripcion greedy: toma la ultima unidad antes del precio, para
+            # no cortar descripciones que contengan tokens como "m" o "gl".
             patron = re.compile(
-                r'^(\d{1,4})\s+(.+?)\s+(' + UNIDADES_PATRON + r')\s+([\d]+(?:[.,]\d+)?)\s*$'
+                r'^(\d{1,4})\s+(.+)\s+(' + UNIDADES_PATRON + r')\s+(\d[\d.,]*\d|\d)\s*$'
             )
-
-            patron_cat = re.compile(r'^([A-ZÁÉÍÓÚÑÜ\s\/\-\.]{6,})$')
 
             IGNORAR = {
                 'REPÚBLICA DE PANAMÁ', 'CONTRALORÍA GENERAL DE LA REPÚBLICA',
@@ -89,17 +147,12 @@ class PDFEngine:
 
                         m = patron.match(linea)
                         if m:
-                            pag_num  = int(m.group(1))
-                            desc     = m.group(2).strip()
-                            unidad   = m.group(3).strip()
-                            precio_s = m.group(4).replace(',', '.')
+                            pag_num = int(m.group(1))
+                            desc = m.group(2).strip()
+                            unidad = m.group(3).strip()
+                            precio = _parse_precio(m.group(4))
 
-                            try:
-                                precio = float(precio_s)
-                            except ValueError:
-                                continue
-
-                            if not (0.01 <= precio <= 999999):
+                            if precio is None or not (0.01 <= precio <= 999999):
                                 continue
 
                             self.items.append({
@@ -119,7 +172,11 @@ class PDFEngine:
 
             if self.items:
                 with open(self.cache_path, 'w', encoding='utf-8') as f:
-                    json.dump(self.items, f, ensure_ascii=False, indent=2)
+                    json.dump({
+                        "version": PARSE_VERSION,
+                        "source": os.path.basename(self.pdf_path),
+                        "items": self.items,
+                    }, f, ensure_ascii=False, indent=2)
                 if progress_callback:
                     progress_callback(f"Listo — {len(self.items)} items cargados", 1.0)
             else:

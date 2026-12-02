@@ -153,11 +153,24 @@ class MainWindow(ctk.CTk):
             return
         self._clear_content()
         section = self.project.get_section(section_id)
-        self.current_view = SectionView(
-            self.content_frame, section=section, state=self.project,
-            calculator=self.calculator, pdf_engine=self.pdf_engine,
-            on_totals_change=self._on_totals_change,
-            on_delete_section=self._remove_section)
+        if not section:
+            messagebox.showerror("Sección no encontrada",
+                "La sección seleccionada ya no existe en el proyecto.")
+            self._show_dashboard()
+            return
+        try:
+            view = SectionView(
+                self.content_frame, section=section, state=self.project,
+                calculator=self.calculator, pdf_engine=self.pdf_engine,
+                on_totals_change=self._on_totals_change,
+                on_delete_section=self._remove_section)
+        except Exception as exc:
+            messagebox.showerror(
+                "No se pudo abrir la sección",
+                f"No se pudo mostrar '{section.get('label', section_id)}'.\n\n{exc}")
+            self._show_dashboard()
+            return
+        self.current_view = view
         self.current_view.grid(row=1, column=0, sticky="nsew")
         # Visual cue: highlight the selected section in the sidebar
         try:

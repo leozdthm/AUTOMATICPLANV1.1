@@ -1,0 +1,1822 @@
+{
+  "source": "0-Hato Rincon HAP 83012(CL-3-6-26).xlsx",
+  "params": {
+    "aiu_pct": 0.15,
+    "trm": 1.0,
+    "loan_rate": 0.015,
+    "fin_pct": 0.5,
+    "months": 4
+  },
+  "pools": {
+    "labor": 330161.0,
+    "design": 12404.0,
+    "field": 140895.0,
+    "office": 19890.0,
+    "equipment": 48962.130000000005,
+    "transport": 6762.0
+  },
+  "sections": [
+    {
+      "row": 7,
+      "label": "BASE BID - CLEARING AND GRUBBING",
+      "bid": "BASE BID - CLASSROOM BUILDING + COOKING SHED + WATER STORAGE TANKS",
+      "materials_net": 31420.89587116318,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BB",
+      "transport_pct": null,
+      "sheet": "1.0 BBclearing&grubbing ",
+      "expected": {
+        "participation": 0.036987548030051685,
+        "total": 50038.5781720897,
+        "sum_n": 31420.895871163175,
+        "item_count": 12
+      },
+      "items": [
+        {
+          "row": 7,
+          "unit_cost": 3.5483526992,
+          "quantity": 826.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 2930.9393295392,
+            "aiu": 440.0,
+            "fin_base": 1465.4696647696,
+            "fin_cost": 58.618786590784005,
+            "subtotal": 3429.5581161299842,
+            "final": 3429.5581161299842
+          }
+        },
+        {
+          "row": 8,
+          "unit_cost": 3.5483526992,
+          "quantity": 297.5,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1055.634928012,
+            "aiu": 159.0,
+            "fin_base": 527.817464006,
+            "fin_cost": 21.112698560240002,
+            "subtotal": 1235.74762657224,
+            "final": 1235.74762657224
+          }
+        },
+        {
+          "row": 9,
+          "unit_cost": 20.887454560000002,
+          "quantity": 413.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 8626.518733280001,
+            "aiu": 1294.0,
+            "fin_base": 4313.259366640001,
+            "fin_cost": 172.53037466560002,
+            "subtotal": 10093.0491079456,
+            "final": 10093.0491079456
+          }
+        },
+        {
+          "row": 10,
+          "unit_cost": 3.5483526992,
+          "quantity": 32.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 113.5472863744,
+            "aiu": 18.0,
+            "fin_base": 56.7736431872,
+            "fin_cost": 2.2709457274880003,
+            "subtotal": 133.81823210188801,
+            "final": 133.81823210188801
+          }
+        },
+        {
+          "row": 11,
+          "unit_cost": 3.5483526992,
+          "quantity": 300.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1064.50580976,
+            "aiu": 160.0,
+            "fin_base": 532.25290488,
+            "fin_cost": 21.2901161952,
+            "subtotal": 1245.7959259552,
+            "final": 1245.7959259552
+          }
+        },
+        {
+          "row": 12,
+          "unit_cost": 3.5483526992,
+          "quantity": 300.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1064.50580976,
+            "aiu": 160.0,
+            "fin_base": 532.25290488,
+            "fin_cost": 21.2901161952,
+            "subtotal": 1245.7959259552,
+            "final": 1245.7959259552
+          }
+        },
+        {
+          "row": 13,
+          "unit_cost": 3.5483526992,
+          "quantity": 96.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 340.6418591232,
+            "aiu": 52.0,
+            "fin_base": 170.3209295616,
+            "fin_cost": 6.812837182464,
+            "subtotal": 399.454696305664,
+            "final": 399.454696305664
+          }
+        },
+        {
+          "row": 17,
+          "unit_cost": 5.7169718965000005,
+          "quantity": 180.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1029.05494137,
+            "aiu": 155.0,
+            "fin_base": 514.527470685,
+            "fin_cost": 20.5810988274,
+            "subtotal": 1204.6360401974,
+            "final": 1204.6360401974
+          }
+        },
+        {
+          "row": 18,
+          "unit_cost": 10626.51,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 10626.51,
+            "aiu": 1594.0,
+            "fin_base": 5313.255,
+            "fin_cost": 212.5302,
+            "subtotal": 12433.0402,
+            "final": 12433.0402
+          }
+        },
+        {
+          "row": 19,
+          "unit_cost": 0.0,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 20,
+          "unit_cost": 1729.8504605405406,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 21,
+          "unit_cost": 961.1038362162162,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.01,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "label": "BASE BID-SITEWORK",
+      "bid": "BASE BID - CLASSROOM BUILDING + COOKING SHED + WATER STORAGE TANKS",
+      "materials_net": 30154.481522617338,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BB",
+      "transport_pct": null,
+      "sheet": "2.0 BB Site Work",
+      "expected": {
+        "participation": 0.035496770627177716,
+        "total": 48021.78101780724,
+        "sum_n": 30154.481522617334,
+        "item_count": 8
+      },
+      "items": [
+        {
+          "row": 8,
+          "unit_cost": 32.78942994,
+          "quantity": 42.6,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.8,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1396.829715444,
+            "aiu": 210.0,
+            "fin_base": 1117.4637723552,
+            "fin_cost": 67.047826341312,
+            "subtotal": 1673.877541785312,
+            "final": 1673.877541785312
+          }
+        },
+        {
+          "row": 9,
+          "unit_cost": 17.291263872000002,
+          "quantity": 6.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.8,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 103.74758323200001,
+            "aiu": 16.0,
+            "fin_base": 82.99806658560001,
+            "fin_cost": 4.979883995136,
+            "subtotal": 124.727467227136,
+            "final": 124.727467227136
+          }
+        },
+        {
+          "row": 10,
+          "unit_cost": 32.78942994,
+          "quantity": 9.691199999999998,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.8,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 317.76892343452795,
+            "aiu": 48.0,
+            "fin_base": 254.21513874762238,
+            "fin_cost": 15.252908324857342,
+            "subtotal": 381.0218317593853,
+            "final": 381.0218317593853
+          }
+        },
+        {
+          "row": 11,
+          "unit_cost": 32.78942994,
+          "quantity": 30.400000000000002,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.8,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 996.798670176,
+            "aiu": 150.0,
+            "fin_base": 797.4389361408,
+            "fin_cost": 47.846336168448,
+            "subtotal": 1194.645006344448,
+            "final": 1194.645006344448
+          }
+        },
+        {
+          "row": 12,
+          "unit_cost": 17.291263872000002,
+          "quantity": 18.75,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.8,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 324.21119760000005,
+            "aiu": 49.0,
+            "fin_base": 259.36895808,
+            "fin_cost": 15.562137484800001,
+            "subtotal": 388.77333508480007,
+            "final": 388.77333508480007
+          }
+        },
+        {
+          "row": 15,
+          "unit_cost": 47.47797750000001,
+          "quantity": 104.25,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 4949.579154375001,
+            "aiu": 743.0,
+            "fin_base": 2474.7895771875005,
+            "fin_cost": 148.48737463125002,
+            "subtotal": 5841.066529006252,
+            "final": 5841.066529006252
+          }
+        },
+        {
+          "row": 16,
+          "unit_cost": 47.47797750000001,
+          "quantity": 119.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5649.879322500001,
+            "aiu": 848.0,
+            "fin_base": 2824.9396612500004,
+            "fin_cost": 169.49637967500001,
+            "subtotal": 6667.375702175001,
+            "final": 6667.375702175001
+          }
+        },
+        {
+          "row": 17,
+          "unit_cost": 47.47797750000001,
+          "quantity": 247.79999999999998,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 11765.042824500002,
+            "aiu": 1765.0,
+            "fin_base": 5882.521412250001,
+            "fin_cost": 352.95128473500006,
+            "subtotal": 13882.994109235002,
+            "final": 13882.994109235002
+          }
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "label": "BASEBID-VERTICAL CONSTRUCTION",
+      "bid": "BASE BID - CLASSROOM BUILDING + COOKING SHED + WATER STORAGE TANKS",
+      "materials_net": 348262.6438609009,
+      "transport": 3381.0,
+      "allocates": true,
+      "equipment": true,
+      "equipment_group": "BB",
+      "transport_pct": 0.5,
+      "sheet": "3.0Vertical constr",
+      "expected": {
+        "participation": 0.41394224468005186,
+        "total": 583817.9533501783,
+        "sum_n": 348284.64386090095,
+        "item_count": 65
+      },
+      "items": [
+        {
+          "row": 8,
+          "unit_cost": 63.52660875,
+          "quantity": 60.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3811.596525,
+            "aiu": 572.0,
+            "fin_base": 1905.7982625,
+            "fin_cost": 114.34789574999999,
+            "subtotal": 4497.94442075,
+            "final": 4497.94442075
+          }
+        },
+        {
+          "row": 9,
+          "unit_cost": 2.69900789787,
+          "quantity": 400.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1079.603159148,
+            "aiu": 162.0,
+            "fin_base": 539.801579574,
+            "fin_cost": 32.38809477444,
+            "subtotal": 1273.9912539224401,
+            "final": 1273.9912539224401
+          }
+        },
+        {
+          "row": 10,
+          "unit_cost": 264.712624393291,
+          "quantity": 20.77,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5498.081208648654,
+            "aiu": 825.0,
+            "fin_base": 2749.040604324327,
+            "fin_cost": 164.9424362594596,
+            "subtotal": 6488.023644908113,
+            "final": 6488.023644908113
+          }
+        },
+        {
+          "row": 11,
+          "unit_cost": 80.05128287384402,
+          "quantity": 42.07,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3367.7574705026177,
+            "aiu": 506.0,
+            "fin_base": 1683.8787352513089,
+            "fin_cost": 101.03272411507852,
+            "subtotal": 3974.790194617696,
+            "final": 3974.790194617696
+          }
+        },
+        {
+          "row": 12,
+          "unit_cost": 362.1988304153993,
+          "quantity": 10.2,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3694.4280702370725,
+            "aiu": 555.0,
+            "fin_base": 1847.2140351185362,
+            "fin_cost": 110.83284210711217,
+            "subtotal": 4360.260912344184,
+            "final": 4360.260912344184
+          }
+        },
+        {
+          "row": 13,
+          "unit_cost": 38.13741162109715,
+          "quantity": 22.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 839.0230556641374,
+            "aiu": 126.0,
+            "fin_base": 419.5115278320687,
+            "fin_cost": 25.17069166992412,
+            "subtotal": 990.1937473340615,
+            "final": 990.1937473340615
+          }
+        },
+        {
+          "row": 14,
+          "unit_cost": 7.505855844000001,
+          "quantity": 82.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 615.4801792080001,
+            "aiu": 93.0,
+            "fin_base": 307.74008960400005,
+            "fin_cost": 18.464405376240002,
+            "subtotal": 726.9445845842401,
+            "final": 726.9445845842401
+          }
+        },
+        {
+          "row": 18,
+          "unit_cost": 71.75863286691151,
+          "quantity": 578.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 41476.48979707486,
+            "aiu": 6222.0,
+            "fin_base": 41476.48979707486,
+            "fin_cost": 2488.5893878244915,
+            "subtotal": 50187.07918489935,
+            "final": 50187.07918489935
+          }
+        },
+        {
+          "row": 19,
+          "unit_cost": 52.551256063615,
+          "quantity": 31.5,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1655.3645660038726,
+            "aiu": 249.0,
+            "fin_base": 1655.3645660038726,
+            "fin_cost": 99.32187396023235,
+            "subtotal": 2003.686439964105,
+            "final": 2003.686439964105
+          }
+        },
+        {
+          "row": 20,
+          "unit_cost": 544.111500346992,
+          "quantity": 1.04,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 565.8759603608717,
+            "aiu": 85.0,
+            "fin_base": 565.8759603608717,
+            "fin_cost": 33.952557621652296,
+            "subtotal": 684.828517982524,
+            "final": 684.828517982524
+          }
+        },
+        {
+          "row": 21,
+          "unit_cost": 112.01254037553602,
+          "quantity": 64.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 7168.802584034305,
+            "aiu": 1076.0,
+            "fin_base": 7168.802584034305,
+            "fin_cost": 430.1281550420583,
+            "subtotal": 8674.930739076364,
+            "final": 8674.930739076364
+          }
+        },
+        {
+          "row": 25,
+          "unit_cost": 3.18589299,
+          "quantity": 10566.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 33662.14533234,
+            "aiu": 5050.0,
+            "fin_base": 33662.14533234,
+            "fin_cost": 2019.7287199403997,
+            "subtotal": 40731.8740522804,
+            "final": 40731.8740522804
+          }
+        },
+        {
+          "row": 26,
+          "unit_cost": 49.596762000000005,
+          "quantity": 587.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 29113.299294000004,
+            "aiu": 4367.0,
+            "fin_base": 29113.299294000004,
+            "fin_cost": 1746.7979576400003,
+            "subtotal": 35227.09725164001,
+            "final": 35227.09725164001
+          }
+        },
+        {
+          "row": 27,
+          "unit_cost": 52.432538014285726,
+          "quantity": 105.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5505.416491500001,
+            "aiu": 826.0,
+            "fin_base": 5505.416491500001,
+            "fin_cost": 330.32498949000006,
+            "subtotal": 6661.741480990001,
+            "final": 6661.741480990001
+          }
+        },
+        {
+          "row": 28,
+          "unit_cost": 136.8893989,
+          "quantity": 42.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5749.3547538,
+            "aiu": 863.0,
+            "fin_base": 5749.3547538,
+            "fin_cost": 344.961285228,
+            "subtotal": 6957.316039028,
+            "final": 6957.316039028
+          }
+        },
+        {
+          "row": 29,
+          "unit_cost": 62.15206640809092,
+          "quantity": 197.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 12243.95708239391,
+            "aiu": 1837.0,
+            "fin_base": 12243.95708239391,
+            "fin_cost": 734.6374249436346,
+            "subtotal": 14815.594507337544,
+            "final": 14815.594507337544
+          }
+        },
+        {
+          "row": 34,
+          "unit_cost": 861.4695,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 861.4695,
+            "aiu": 130.0,
+            "fin_base": 430.73475,
+            "fin_cost": 25.844085,
+            "subtotal": 1017.3135850000001,
+            "final": 1017.3135850000001
+          }
+        },
+        {
+          "row": 35,
+          "unit_cost": 97.93355506500001,
+          "quantity": 31.92,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3126.0390776748004,
+            "aiu": 469.0,
+            "fin_base": 1563.0195388374002,
+            "fin_cost": 93.781172330244,
+            "subtotal": 3688.8202500050443,
+            "final": 3688.8202500050443
+          }
+        },
+        {
+          "row": 36,
+          "unit_cost": 36.49741920000001,
+          "quantity": 4.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": 145.98967680000004,
+          "expected": {
+            "cd": 145.98967680000004,
+            "aiu": 22.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 167.98967680000004,
+            "final": 145.98967680000004
+          }
+        },
+        {
+          "row": 39,
+          "unit_cost": 9255.0,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 9255.0,
+            "aiu": 1389.0,
+            "fin_base": 9255.0,
+            "fin_cost": 555.3,
+            "subtotal": 11199.3,
+            "final": 11199.3
+          }
+        },
+        {
+          "row": 40,
+          "unit_cost": 1670.301666,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1670.301666,
+            "aiu": 251.0,
+            "fin_base": 1670.301666,
+            "fin_cost": 100.21809996,
+            "subtotal": 2021.51976596,
+            "final": 2021.51976596
+          }
+        },
+        {
+          "row": 43,
+          "unit_cost": 82.30253604545454,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 46,
+          "unit_cost": 16.875184522500003,
+          "quantity": 831.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 14023.278338197502,
+            "aiu": 2104.0,
+            "fin_base": 7011.639169098751,
+            "fin_cost": 420.6983501459251,
+            "subtotal": 16547.976688343428,
+            "final": 16547.976688343428
+          }
+        },
+        {
+          "row": 47,
+          "unit_cost": 0.072219,
+          "quantity": 734.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 53.008746,
+            "aiu": 8.0,
+            "fin_base": 26.504373,
+            "fin_cost": 1.59026238,
+            "subtotal": 62.59900838,
+            "final": 62.59900838
+          }
+        },
+        {
+          "row": 48,
+          "unit_cost": 14.8421676,
+          "quantity": 352.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5224.4429952,
+            "aiu": 784.0,
+            "fin_base": 2612.2214976,
+            "fin_cost": 156.733289856,
+            "subtotal": 6165.176285056,
+            "final": 6165.176285056
+          }
+        },
+        {
+          "row": 49,
+          "unit_cost": 14.415404895,
+          "quantity": 734.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 10580.90719293,
+            "aiu": 1588.0,
+            "fin_base": 5290.453596465,
+            "fin_cost": 317.4272157879,
+            "subtotal": 12486.334408717901,
+            "final": 12486.334408717901
+          }
+        },
+        {
+          "row": 50,
+          "unit_cost": 25.333296559587122,
+          "quantity": 97.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 2457.329766279951,
+            "aiu": 369.0,
+            "fin_base": 1228.6648831399755,
+            "fin_cost": 73.71989298839853,
+            "subtotal": 2900.0496592683494,
+            "final": 2900.0496592683494
+          }
+        },
+        {
+          "row": 51,
+          "unit_cost": 6.655169318181818,
+          "quantity": 118.71428571428571,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 790.0636719155843,
+            "aiu": 119.0,
+            "fin_base": 395.03183595779217,
+            "fin_cost": 23.70191015746753,
+            "subtotal": 932.7655820730519,
+            "final": 932.7655820730519
+          }
+        },
+        {
+          "row": 54,
+          "unit_cost": 13.532311992705884,
+          "quantity": 379.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5128.74624523553,
+            "aiu": 770.0,
+            "fin_base": 2564.373122617765,
+            "fin_cost": 153.8623873570659,
+            "subtotal": 6052.608632592596,
+            "final": 6052.608632592596
+          }
+        },
+        {
+          "row": 55,
+          "unit_cost": 33.16280157135812,
+          "quantity": 315.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 10446.28249497781,
+            "aiu": 1567.0,
+            "fin_base": 10446.28249497781,
+            "fin_cost": 626.7769496986685,
+            "subtotal": 12640.059444676477,
+            "final": 12640.059444676477
+          }
+        },
+        {
+          "row": 56,
+          "unit_cost": 15.696096280000003,
+          "quantity": 111.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1742.2666870800003,
+            "aiu": 262.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 2004.2666870800003,
+            "final": 2004.2666870800003
+          }
+        },
+        {
+          "row": 57,
+          "unit_cost": 47.200816940044994,
+          "quantity": 43.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 2029.6351284219347,
+            "aiu": 305.0,
+            "fin_base": 2029.6351284219347,
+            "fin_cost": 121.77810770531607,
+            "subtotal": 2456.413236127251,
+            "final": 2456.413236127251
+          }
+        },
+        {
+          "row": 58,
+          "unit_cost": 37.24160202439025,
+          "quantity": 14.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 521.3824283414634,
+            "aiu": 79.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 600.3824283414634,
+            "final": 600.3824283414634
+          }
+        },
+        {
+          "row": 59,
+          "unit_cost": 13.784062187094886,
+          "quantity": 237.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3266.822738341488,
+            "aiu": 491.0,
+            "fin_base": 3266.822738341488,
+            "fin_cost": 196.00936430048927,
+            "subtotal": 3953.832102641977,
+            "final": 3953.832102641977
+          }
+        },
+        {
+          "row": 62,
+          "unit_cost": 41.62391477317926,
+          "quantity": 58.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 2414.187056844397,
+            "aiu": 363.0,
+            "fin_base": 1207.0935284221985,
+            "fin_cost": 72.4256117053319,
+            "subtotal": 2849.612668549729,
+            "final": 2849.612668549729
+          }
+        },
+        {
+          "row": 65,
+          "unit_cost": 854.897571,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 854.897571,
+            "aiu": 129.0,
+            "fin_base": 427.4487855,
+            "fin_cost": 25.646927129999998,
+            "subtotal": 1009.54449813,
+            "final": 1009.54449813
+          }
+        },
+        {
+          "row": 68,
+          "unit_cost": 300.79213500000003,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 300.79213500000003,
+            "aiu": 46.0,
+            "fin_base": 150.39606750000002,
+            "fin_cost": 9.02376405,
+            "subtotal": 355.81589905000004,
+            "final": 355.81589905000004
+          }
+        },
+        {
+          "row": 69,
+          "unit_cost": 328.33852499999995,
+          "quantity": 2.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 656.6770499999999,
+            "aiu": 99.0,
+            "fin_base": 328.33852499999995,
+            "fin_cost": 19.700311499999994,
+            "subtotal": 775.3773614999999,
+            "final": 775.3773614999999
+          }
+        },
+        {
+          "row": 70,
+          "unit_cost": 204.534525,
+          "quantity": 2.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 409.06905,
+            "aiu": 62.0,
+            "fin_base": 204.534525,
+            "fin_cost": 12.2720715,
+            "subtotal": 483.3411215,
+            "final": 483.3411215
+          }
+        },
+        {
+          "row": 71,
+          "unit_cost": 320.49760499999996,
+          "quantity": 4.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1281.9904199999999,
+            "aiu": 193.0,
+            "fin_base": 640.9952099999999,
+            "fin_cost": 38.459712599999996,
+            "subtotal": 1513.4501326,
+            "final": 1513.4501326
+          }
+        },
+        {
+          "row": 72,
+          "unit_cost": 222.785298,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 73,
+          "unit_cost": 172.5683955084824,
+          "quantity": 3.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 517.7051865254473,
+            "aiu": 78.0,
+            "fin_base": 258.85259326272364,
+            "fin_cost": 15.531155595763417,
+            "subtotal": 611.2363421212107,
+            "final": 611.2363421212107
+          }
+        },
+        {
+          "row": 74,
+          "unit_cost": 163.266525,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 163.266525,
+            "aiu": 25.0,
+            "fin_base": 81.6332625,
+            "fin_cost": 4.89799575,
+            "subtotal": 193.16452075,
+            "final": 193.16452075
+          }
+        },
+        {
+          "row": 75,
+          "unit_cost": 959.7776429999999,
+          "quantity": 0.5,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 479.88882149999995,
+            "aiu": 72.0,
+            "fin_base": 239.94441074999997,
+            "fin_cost": 14.396664644999998,
+            "subtotal": 566.2854861449999,
+            "final": 566.2854861449999
+          }
+        },
+        {
+          "row": 76,
+          "unit_cost": 232.916592,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 232.916592,
+            "aiu": 35.0,
+            "fin_base": 116.458296,
+            "fin_cost": 6.98749776,
+            "subtotal": 274.90408976000003,
+            "final": 274.90408976000003
+          }
+        },
+        {
+          "row": 77,
+          "unit_cost": 861.4695,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 861.4695,
+            "aiu": 130.0,
+            "fin_base": 430.73475,
+            "fin_cost": 25.844085,
+            "subtotal": 1017.3135850000001,
+            "final": 1017.3135850000001
+          }
+        },
+        {
+          "row": 82,
+          "unit_cost": 3404.61,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3404.61,
+            "aiu": 511.0,
+            "fin_base": 1702.305,
+            "fin_cost": 102.1383,
+            "subtotal": 4017.7483,
+            "final": 4017.7483
+          }
+        },
+        {
+          "row": 83,
+          "unit_cost": 3662.5350000000003,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3662.5350000000003,
+            "aiu": 550.0,
+            "fin_base": 1831.2675000000002,
+            "fin_cost": 109.87605,
+            "subtotal": 4322.411050000001,
+            "final": 4322.411050000001
+          }
+        },
+        {
+          "row": 84,
+          "unit_cost": 3404.61,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3404.61,
+            "aiu": 511.0,
+            "fin_base": 1702.305,
+            "fin_cost": 102.1383,
+            "subtotal": 4017.7483,
+            "final": 4017.7483
+          }
+        },
+        {
+          "row": 85,
+          "unit_cost": 3868.8750000000005,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3868.8750000000005,
+            "aiu": 581.0,
+            "fin_base": 3868.8750000000005,
+            "fin_cost": 232.13250000000002,
+            "subtotal": 4682.007500000001,
+            "final": 4682.007500000001
+          }
+        },
+        {
+          "row": 86,
+          "unit_cost": 3404.61,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3404.61,
+            "aiu": 511.0,
+            "fin_base": 3404.61,
+            "fin_cost": 204.2766,
+            "subtotal": 4119.8866,
+            "final": 4119.8866
+          }
+        },
+        {
+          "row": 87,
+          "unit_cost": 5241.158147225245,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5241.158147225245,
+            "aiu": 787.0,
+            "fin_base": 5241.158147225245,
+            "fin_cost": 314.4694888335147,
+            "subtotal": 6342.62763605876,
+            "final": 6342.62763605876
+          }
+        },
+        {
+          "row": 91,
+          "unit_cost": 59.493,
+          "quantity": 10.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 1.0,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 594.9300000000001,
+            "aiu": 90.0,
+            "fin_base": 594.9300000000001,
+            "fin_cost": 35.695800000000006,
+            "subtotal": 720.6258,
+            "final": 720.6258
+          }
+        },
+        {
+          "row": 95,
+          "unit_cost": 3687.7973970406774,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3687.7973970406774,
+            "aiu": 554.0,
+            "fin_base": 1843.8986985203387,
+            "fin_cost": 110.63392191122031,
+            "subtotal": 4352.431318951898,
+            "final": 4352.431318951898
+          }
+        },
+        {
+          "row": 96,
+          "unit_cost": 954.3325969572442,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 954.3325969572442,
+            "aiu": 144.0,
+            "fin_base": 477.1662984786221,
+            "fin_cost": 28.629977908717326,
+            "subtotal": 1126.9625748659614,
+            "final": 1126.9625748659614
+          }
+        },
+        {
+          "row": 97,
+          "unit_cost": 8669.5,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 98,
+          "unit_cost": 10019.5,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 99,
+          "unit_cost": 5194.5,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 100,
+          "unit_cost": 5194.5,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 5194.5,
+            "aiu": 780.0,
+            "fin_base": 2597.25,
+            "fin_cost": 155.835,
+            "subtotal": 6130.335,
+            "final": 6130.335
+          }
+        },
+        {
+          "row": 101,
+          "unit_cost": 1338.2242237963637,
+          "quantity": 0.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 0.0,
+            "aiu": 0.0,
+            "fin_base": 0.0,
+            "fin_cost": 0.0,
+            "subtotal": 0.0,
+            "final": 0.0
+          }
+        },
+        {
+          "row": 104,
+          "unit_cost": 3676.342765323219,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3676.342765323219,
+            "aiu": 552.0,
+            "fin_base": 1838.1713826616094,
+            "fin_cost": 110.29028295969655,
+            "subtotal": 4338.633048282915,
+            "final": 4338.633048282915
+          }
+        },
+        {
+          "row": 105,
+          "unit_cost": 8838.167604895469,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 8838.167604895469,
+            "aiu": 1326.0,
+            "fin_base": 4419.083802447734,
+            "fin_cost": 265.14502814686404,
+            "subtotal": 10429.312633042333,
+            "final": 10429.312633042333
+          }
+        },
+        {
+          "row": 106,
+          "unit_cost": 3615.3706934132997,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 3615.3706934132997,
+            "aiu": 543.0,
+            "fin_base": 1807.6853467066499,
+            "fin_cost": 108.46112080239898,
+            "subtotal": 4266.831814215699,
+            "final": 4266.831814215699
+          }
+        },
+        {
+          "row": 107,
+          "unit_cost": 4366.16598801445,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 4366.16598801445,
+            "aiu": 655.0,
+            "fin_base": 2183.082994007225,
+            "fin_cost": 130.9849796404335,
+            "subtotal": 5152.150967654883,
+            "final": 5152.150967654883
+          }
+        },
+        {
+          "row": 110,
+          "unit_cost": 1238.04,
+          "quantity": 1.0,
+          "aiu_pct": 0.15,
+          "fin_pct": 0.5,
+          "loan_rate": 0.015,
+          "months": 4,
+          "final_override": null,
+          "expected": {
+            "cd": 1238.04,
+            "aiu": 186.0,
+            "fin_base": 619.02,
+            "fin_cost": 37.1412,
+            "subtotal": 1461.1812,
+            "final": 1461.1812
+          }
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "label": "BASE BID-DESIGN AFTER AWARD",
+      "bid": "BASE BID - CLASSROOM BUILDING + COOKING SHED + WATER STORAGE TANKS",
+      "materials_net": 85393.52912524961,
+      "transport": 0.0,
+      "allocates": false,
+      "equipment": false,
+      "equipment_group": "BB",
+      "transport_pct": null,
+      "sheet": "4.0Design After Award (2)",
+      "expected": {
+        "participation": 0.0,
+        "total": 85393.52912524961,
+        "sum_n": 0,
+        "item_count": 0
+      },
+      "items": []
+    },
+    {
+      "row": 13,
+      "label": "INTERIORS PACKAGE",
+      "bid": "BID OPTION 1 - FURNITURE FOR  BASE BID",
+      "materials_net": 62322.58027200002,
+      "transport": 0.0,
+      "allocates": false,
+      "equipment": false,
+      "equipment_group": null,
+      "transport_pct": null,
+      "sheet": "5. APUS",
+      "expected": {
+        "participation": 0.0,
+        "total": 62322.58027200002
+      },
+      "items": []
+    },
+    {
+      "row": 16,
+      "label": "CLEARING & GRUBBING",
+      "bid": "BID OPTION 2 - LIBRARY BUILDING + PV BUILDING + SOLAR FARM",
+      "materials_net": 4513.095495066231,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BO2",
+      "transport_pct": null,
+      "sheet": "6.0 BO2 Clearing & Grubbing",
+      "expected": {
+        "participation": 0.005312653626186774,
+        "total": 7187.219697807344
+      },
+      "items": []
+    },
+    {
+      "row": 17,
+      "label": "SITEWORK",
+      "bid": "BID OPTION 2 - LIBRARY BUILDING + PV BUILDING + SOLAR FARM",
+      "materials_net": 14107.014418302522,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BO2",
+      "transport_pct": null,
+      "sheet": "7.0 BO2 Site Work",
+      "expected": {
+        "participation": 0.016606269773372956,
+        "total": 22465.7803087298
+      },
+      "items": []
+    },
+    {
+      "row": 18,
+      "label": "VERTICAL CONSTRUCTION",
+      "bid": "BID OPTION 2 - LIBRARY BUILDING + PV BUILDING + SOLAR FARM",
+      "materials_net": 211092.87842515658,
+      "transport": 2366.7,
+      "allocates": true,
+      "equipment": true,
+      "equipment_group": "BO2",
+      "transport_pct": 0.35,
+      "sheet": "8.0 BO2 Vertical Const.",
+      "expected": {
+        "participation": 0.2512769350004782,
+        "total": 362063.4564709577
+      },
+      "items": []
+    },
+    {
+      "row": 19,
+      "label": "ELECTRICAL",
+      "bid": "BID OPTION 2 - LIBRARY BUILDING + PV BUILDING + SOLAR FARM",
+      "materials_net": 151768.20421544308,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BO2",
+      "transport_pct": null,
+      "sheet": "9.0 BO2 Electrical",
+      "expected": {
+        "participation": 0.17865606906534026,
+        "total": 241694.7365794821
+      },
+      "items": []
+    },
+    {
+      "row": 20,
+      "label": "DESIGN AFTER AWARD",
+      "bid": "BID OPTION 2 - LIBRARY BUILDING + PV BUILDING + SOLAR FARM",
+      "materials_net": 41456.958067421016,
+      "transport": 0.0,
+      "allocates": false,
+      "equipment": false,
+      "equipment_group": "BO2",
+      "transport_pct": null,
+      "sheet": "10.0BO2 Design AA (3)",
+      "expected": {
+        "participation": 0.0,
+        "total": 41456.958067421016
+      },
+      "items": []
+    },
+    {
+      "row": 23,
+      "label": "INTERIORS PACKAGE",
+      "bid": "BID OPTION 3 -FFE FOR BID OPTION 2",
+      "materials_net": 65834.0386,
+      "transport": 0.0,
+      "allocates": false,
+      "equipment": false,
+      "equipment_group": null,
+      "transport_pct": null,
+      "sheet": "11.0 BO3-Interior furniture",
+      "expected": {
+        "participation": 0.0,
+        "total": 65834.0386
+      },
+      "items": []
+    },
+    {
+      "row": 26,
+      "label": "CLEARING AND GRUBBING",
+      "bid": "BID OPTION 4-DORMITORY BUILDING",
+      "materials_net": 2323.983942966174,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BO4",
+      "transport_pct": null,
+      "sheet": "12.0 BO4 Clearing & Grubbing",
+      "expected": {
+        "participation": 0.002735710275861976,
+        "total": 3701.003710321299
+      },
+      "items": []
+    },
+    {
+      "row": 27,
+      "label": "SITE WORK",
+      "bid": "BID OPTION 4-DORMITORY BUILDING",
+      "materials_net": 3527.613977598663,
+      "transport": 0.0,
+      "allocates": true,
+      "equipment": false,
+      "equipment_group": "BO4",
+      "transport_pct": null,
+      "sheet": "13.0 BO4 Site Work",
+      "expected": {
+        "participation": 0.004152580243507934,
+        "total": 5617.81524316838
+      },
+      "items": []
+    },
+    {
+      "row": 28,
+      "label": "VERTICAL CONSTRUCTION",
+      "bid": "BID OPTION 4-DORMITORY BUILDING",
+      "materials_net": 45566.48045512518,
+      "transport": 1014.3,
+      "allocates": true,
+      "equipment": true,
+      "equipment_group": "BO4",
+      "transport_pct": 0.15,
+      "sheet": "14.0 BO4 Vertical const",
+      "expected": {
+        "participation": 0.05483321867797064,
+        "total": 77203.09763379808
+      },
+      "items": []
+    },
+    {
+      "row": 29,
+      "label": "DESIGN AFTER AWARD",
+      "bid": "BID OPTION 4-DORMITORY BUILDING",
+      "materials_net": 7116.073954817744,
+      "transport": 0.0,
+      "allocates": false,
+      "equipment": false,
+      "equipment_group": "BO4",
+      "transport_pct": null,
+      "sheet": "15-BO4Design AA (2)",
+      "expected": {
+        "participation": 0.0,
+        "total": 7116.073954817744
+      },
+      "items": []
+    }
+  ],
+  "expected": {
+    "m32": 849499.2921843398,
+    "base_bid_label": "BASE BID - CLASSROOM BUILDING + COOKING SHED + WATER STORAGE TANKS",
+    "base_bid_total": 767271.8416653249,
+    "grand_total": 1663934.6022038287
+  }
+}
