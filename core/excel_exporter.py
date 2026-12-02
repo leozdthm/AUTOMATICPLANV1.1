@@ -88,7 +88,7 @@ def _build_resumen_oficial(wb, project, calculator, sheet_name="Bidding SCH Clie
     proj_line1 = f"D/B  {project.project_number or ''}  {project.project_name or ''}"
     ws.cell(row=1, column=1, value=proj_line1).font = Font(name=COURIER, size=10)
 
-    contract = "W9127826SA002"  # puedes hacerlo dinamico si el cliente lo necesita
+    contract = getattr(project, "contract_number", "") or "W9127826SA002"
     c = ws.cell(row=1, column=6, value=contract)
     c.font = Font(name=COURIER, size=10)
     c.alignment = Alignment(horizontal="right")
@@ -97,7 +97,7 @@ def _build_resumen_oficial(wb, project, calculator, sheet_name="Bidding SCH Clie
     location_line = f"{project.location or 'PANAMA'}"
     ws.cell(row=2, column=1, value=location_line).font = Font(name=COURIER, size=10)
 
-    order_ref = "SBA27001"
+    order_ref = getattr(project, "order_ref", "") or "SBA27001"
     c2 = ws.cell(row=2, column=6, value=order_ref)
     c2.font = Font(name=COURIER, size=10)
     c2.alignment = Alignment(horizontal="right")

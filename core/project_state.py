@@ -31,6 +31,9 @@ class ProjectState:
         self.location = ""
         self.client = ""
         self.date = datetime.today().strftime("%Y-%m-%d")
+        # Datos contractuales del resumen oficial (editables por proyecto).
+        self.contract_number = "W9127826SA002"
+        self.order_ref = "SBA27001"
 
         # Parámetros financieros
         self.aiu_pct = 0.15
@@ -492,6 +495,8 @@ class ProjectState:
             "location": self.location,
             "client": self.client,
             "date": self.date,
+            "contract_number": self.contract_number,
+            "order_ref": self.order_ref,
             "aiu_pct": self.aiu_pct,
             "fin_pct": self.fin_pct,
             "loan_rate": self.loan_rate,
@@ -514,6 +519,8 @@ class ProjectState:
             self.location = data.get("location", "")
             self.client = data.get("client", "")
             self.date = data.get("date", "")
+            self.contract_number = data.get("contract_number", "W9127826SA002")
+            self.order_ref = data.get("order_ref", "SBA27001")
             self.aiu_pct = data.get("aiu_pct", 0.15)
             self.fin_pct = data.get("fin_pct", 0.50)
             self.loan_rate = data.get("loan_rate", 0.015)

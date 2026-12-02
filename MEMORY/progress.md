@@ -47,6 +47,14 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - La búsqueda ya combinaba PDF + catálogos; ahora el flujo de catálogos (APUS/Base de Datos) queda usable sin PDF.
 - Verificado con `compileall`, `test_fixed_sections.py` y `test_export_sections.py`. La interacción manual de búsqueda sin PDF **no verificado**.
 
+### V1.1 — contrato y orden configurables (2026-12-01)
+
+- `ProjectState` agrega `contract_number` y `order_ref`; se guardan y cargan en `.apjson` con defaults `W9127826SA002` / `SBA27001`.
+- `_build_resumen_oficial` usa esos campos y cae al default si están vacíos.
+- `ParamsDialog` permite editarlos y `MainWindow._open_params` los aplica junto con AIU/financiación.
+- Se creó `tools/test_export_header.py`: **4 tests OK** (defaults, override, fallback y persistencia). El export smoke conserva F1/F2 históricos.
+- Falta que negocio confirme el contrato/orden correctos por proyecto; la app ya no exige tocar código para cambiarlos.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)
@@ -83,7 +91,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 14. ~~Alinear las secciones fijas con el requisito del cliente.~~ **Resuelto 2026-12-01:** `FIXED_SECTIONS`, `reset_sections()`, fijas bloqueadas y no desmarcables, migración `ensure_fixed_sections()` y `tools/test_fixed_sections.py` (9 tests).
 15. Implementar o eliminar los botones “Bidding Schedule” y “Breakdown” del sidebar.
 16. ~~Permitir trabajar con catálogos Excel aunque no haya PDF.~~ **Resuelto 2026-12-01:** la sección abre sin PDF, el panel avisa y la búsqueda combina catálogos APUS/Base de Datos; el PDF solo aporta sus ítems.
-17. Mover contrato/orden del resumen oficial a configuración del proyecto.
+17. ~~Mover contrato/orden del resumen oficial a configuración del proyecto.~~ **Parcial 2026-12-01:** `ProjectState.contract_number` y `order_ref` editables en Parámetros, persistidos y usados por el exportador; defaults históricos intactos. Falta confirmar el valor contractual definitivo.
 18. Unificar el cálculo de totales entre `Calculator`, `section_view` y `excel_exporter` para Personal, Equipos, Transporte, Maquinaria y Material Obra Civil. **Parcial 2026-11-30:** los esquemas genéricos ya pasan por `calc_engine`; los esquemas especiales siguen con sus campos propios.
 19. Eliminar módulos duplicados (`ui/views/sidebar.py`, `ui/widgets/dashboard_view.py`, `ui/widgets/project_state.py`) y carpetas basura `{core,ui...}`.
 20. Reemplazar el ruteo de secciones por `label` por una clave explícita de plantilla.
@@ -116,7 +124,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 
 ## Bloqueos
 
-- **Contrato y orden del resumen oficial:** confirmar si `W9127826SA002` y `SBA27001` son fijos para todos los proyectos o deben ser configurables. Responsable: negocio/cliente.
+- **Contrato y orden del resumen oficial:** confirmar si `W9127826SA002` y `SBA27001` son fijos para todos los proyectos o deben ser configurables. Responsable: negocio/cliente. **Parcial 2026-12-01:** ya son configurables por proyecto (`contract_number`, `order_ref`) con esos valores como defaults; falta confirmar cuál es el valor correcto.
 - **Regla de redondeo oficial:** confirmar si AIU se redondea con `ROUNDUP`, a 2 decimales o a 4. Responsable: negocio.
 - **Alcance del PDF:** ~~confirmar si el PDF es obligatorio~~ **Resuelto 2026-12-01:** el PDF no es requisito para abrir/editar secciones; los catálogos Excel son fuente alternativa. El PDF sigue siendo la fuente principal para las plantillas.
 - **Distribución del ejecutable:** confirmar si el `.env` del build es intencional y quién recibe la app. Responsable: negocio/desarrollo.
@@ -146,7 +154,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 
 - **Error:** el resumen oficial muestra contrato y orden fijos.
   **Causa:** valores hardcodeados en `_build_resumen_oficial`.
-  **Solución:** pendiente. Mover a configuración del proyecto con valores por defecto.
+  **Solución aplicada 2026-12-01:** `ProjectState.contract_number` y `order_ref` editables en Parámetros; el exportador los usa y cae a los defaults si están vacíos. Ver `tools/test_export_header.py`.
 
 - **Error:** el build incluye un `.env`.
   **Causa:** el artefacto se generó copiando la carpeta del proyecto.

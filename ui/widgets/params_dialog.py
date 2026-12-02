@@ -9,7 +9,7 @@ from ui.widgets.dialog_base import BaseDialog
 class ParamsDialog(BaseDialog):
     def __init__(self, parent, state):
         self.project_state = state
-        super().__init__(parent, "Parámetros del Proyecto", "Estos valores se aplican a todos los ítems del proyecto", 420, 440)
+        super().__init__(parent, "Parámetros del Proyecto", "Estos valores se aplican a todos los ítems del proyecto", 420, 540)
         self._build()
 
     def _build(self):
@@ -37,6 +37,24 @@ class ParamsDialog(BaseDialog):
             entry.grid(row=0, column=1, sticky="e", padx=(8, 0))
             ctk.CTkLabel(row, text=suffix, width=36, font=ctk.CTkFont(size=13),
                          text_color="#94A3B8").grid(row=0, column=2, padx=(4, 0))
+            self.entries[key] = entry
+
+        for label, key, default, placeholder in [
+            ("Contrato", "contract_number", self.project_state.contract_number,
+             "Ej: W9127826SA003"),
+            ("Orden / Referencia", "order_ref", self.project_state.order_ref,
+             "Ej: SBH25002"),
+        ]:
+            row = ctk.CTkFrame(form, fg_color="transparent")
+            row.pack(fill="x", pady=6)
+            row.grid_columnconfigure(1, weight=1)
+            ctk.CTkLabel(row, text=label, anchor="w", font=ctk.CTkFont(size=14),
+                         text_color="#374151", width=180).grid(row=0, column=0, sticky="w")
+            entry = ctk.CTkEntry(row, height=38, width=220, justify="right",
+                                  fg_color="#F8FAFC", border_color="#CBD5E1",
+                                  text_color="#1E293B", placeholder_text=placeholder)
+            entry.insert(0, str(default))
+            entry.grid(row=0, column=1, sticky="e", padx=(8, 0))
             self.entries[key] = entry
 
         self.preview_lbl = ctk.CTkLabel(self, text="", font=ctk.CTkFont(size=13),
@@ -76,7 +94,9 @@ class ParamsDialog(BaseDialog):
                 self.error_lbl.configure(text="Verifica que los valores estén en rangos válidos")
                 return
             self.result = {"aiu_pct": aiu, "fin_pct": fin,
-                           "loan_rate": rate, "loan_months": months}
+                           "loan_rate": rate, "loan_months": months,
+                           "contract_number": self.entries["contract_number"].get().strip(),
+                           "order_ref": self.entries["order_ref"].get().strip()}
             self.destroy()
         except ValueError:
             self.error_lbl.configure(text="Ingresa solo números válidos")

@@ -218,6 +218,8 @@ class MainWindow(ctk.CTk):
             self.project.fin_pct     = dialog.result["fin_pct"]
             self.project.loan_rate   = dialog.result["loan_rate"]
             self.project.loan_months = dialog.result["loan_months"]
+            self.project.contract_number = dialog.result["contract_number"]
+            self.project.order_ref = dialog.result["order_ref"]
             self.calculator.update_params(**dialog.result)
             self._show_dashboard()
 

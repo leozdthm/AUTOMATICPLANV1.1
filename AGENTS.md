@@ -73,6 +73,9 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 # Secciones fijas: creación, migración, bloqueo y plantillas (9 tests)
 .\.venv\Scripts\python.exe tools\test_fixed_sections.py
 
+# Contrato/orden configurables del resumen oficial (4 tests)
+.\.venv\Scripts\python.exe tools\test_export_header.py
+
 # Regenerar el golden desde el libro (solo si cambia el libro fuente)
 .\.venv\Scripts\python.exe tools\golden_extract.py
 
@@ -362,7 +365,7 @@ Objetivo: que las tareas repetibles se ejecuten con un comando y fallen de forma
 | 2 | “Nuevo Proyecto” no fuerza las 2 secciones fijas y `ProjectState` precargaba 5 por defecto. | `ui/main_window.py`, `core/project_state.py` | Medio: puede omitirse una sección obligatoria. | **Resuelto 2026-12-01**: fijas bloqueadas, `reset_sections()`, migración y 9 tests. |
 | 3 | Los botones “Bidding Schedule” y “Breakdown” no tienen acción. | `ui/widgets/sidebar.py`, `ui/main_window.py` | Bajo/medio: funcionalidad muerta. | Pendiente |
 | 4 | No se puede abrir una sección sin PDF, aunque existan catálogos Excel. | `ui/main_window.py`, `ui/views/section_view.py` | Medio: bloquea flujo alternativo. | **Resuelto 2026-12-01**: la sección abre sin PDF; se avisa en el panel y la búsqueda sigue funcionando contra catálogos APUS/Base de Datos. |
-| 5 | Contrato `W9127826SA002` y orden `SBA27001` hardcodeados. | `core/excel_exporter.py` | Alto: datos contractuales incorrectos. | Pendiente |
+| 5 | Contrato `W9127826SA002` y orden `SBA27001` hardcodeados. | `core/excel_exporter.py`, `core/project_state.py`, `ui/widgets/params_dialog.py` | Alto: datos contractuales incorrectos. | **Parcial 2026-12-01**: ahora son `project.contract_number` y `project.order_ref`, editables en Parámetros; los defaults históricos se conservan. Falta confirmar el valor correcto por proyecto. |
 | 6 | `.env` incluido en el build. | `build/main.dist/.env`, `AutomaticPlant/build/main.dist/.env` | Alto: riesgo de distribución de configuración. | Pendiente |
 | 7 | `except Exception: pass` oculta fallos de exportación/estilos. | Varios | Medio: errores silenciosos. | Pendiente |
 | 8 | DBA depende de un archivo específico de Summit. | `core/excel_exporter.py` | Alto si falta la plantilla. | Documentado |
@@ -445,6 +448,9 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 
 # Secciones fijas y migración de proyectos legados
 .\.venv\Scripts\python.exe tools\test_fixed_sections.py
+
+# Contrato y orden del resumen oficial
+.\.venv\Scripts\python.exe tools\test_export_header.py
 
 # Smoke test de exportación
 .\.venv\Scripts\python.exe tools\test_export_sections.py
