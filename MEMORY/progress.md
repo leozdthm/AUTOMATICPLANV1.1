@@ -29,6 +29,17 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - Se creó `tools/test_pdf_coverage.py`: **7 tests OK**, valida ambas secciones fijas, formatos de precio, falso positivo visible y ausencia real de match. No usa el PDF del cliente.
 - Verificación adicional contra el PDF local `data/DATABASEPANAMA.pdf` (no versionado, 1.160 ítems): Clearing 4/4 y Site Work 5/5 con `found=True`; el ítem “SUBBASE GRANULAR” salió con score **0.40** (“MATERIAL SELECTO O SUBBASE 0.10 M @ 0.15 M”), es decir, un falso positivo señalado para revisión. El test automático no depende de este PDF.
 
+### V1.1 — secciones fijas obligatorias (2026-12-01)
+
+- `core/project_state.py` ahora define `FIXED_SECTIONS`, `FIXED_SECTION_IDS` y `FIXED_SECTION_LABELS`; `DEFAULT_SECTIONS` contiene solo las 2 fijas.
+- Nuevo `reset_sections(selected_labels, bid_names)`: las fijas siempre van a `Base Bid`, las variables se reparten round-robin y se deduplican por label.
+- Nuevo `ensure_fixed_sections()`: al cargar un `.apjson` legado agrega las fijas faltantes sin duplicar.
+- `remove_section()` devuelve `False` para secciones `locked`; el sidebar ya ocultaba el botón y la UI avisa si se intenta.
+- “Nuevo Proyecto” muestra las fijas preseleccionadas, deshabilitadas y rotuladas “(fija)”; `_confirm` las incluye siempre.
+- `load_templates_from_pdf()` usa `FIXED_SECTION_IDS` en vez de `sections[:2]`.
+- Se creó `tools/test_fixed_sections.py`: **9 tests OK** (defaults, reset, BID Options, deduplicación, bloqueo, eliminación variable, migración legada, guardado/carga y carga de plantillas).
+- Verificado: `test_fixed_sections.py`, `test_pdf_coverage.py`, `test_calc_golden.py` y `compileall` en verde. Arranque manual de la UI **no verificado**.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)
@@ -62,7 +73,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 ### Bugs y deuda técnica
 
 13. ~~Corregir colisión de `item_id` en `core/project_state.py`.~~ **Resuelto 2026-11-30**: IDs seguros en `add_item`, reparación `ensure_unique_item_ids()` al cargar y al abrir sección, y guard para que la sección no quede en blanco.
-14. Alinear las secciones fijas con el requisito del cliente: `Clearing & Grubbing` y `Site Work` deben crearse siempre, estar bloqueadas y no poder desmarcarse en “Nuevo Proyecto”; `ProjectState` no debe precargar las 3 variables de referencia como si fueran obligatorias.
+14. ~~Alinear las secciones fijas con el requisito del cliente.~~ **Resuelto 2026-12-01:** `FIXED_SECTIONS`, `reset_sections()`, fijas bloqueadas y no desmarcables, migración `ensure_fixed_sections()` y `tools/test_fixed_sections.py` (9 tests).
 15. Implementar o eliminar los botones “Bidding Schedule” y “Breakdown” del sidebar.
 16. Permitir trabajar con catálogos Excel aunque no haya PDF, o justificar por qué el PDF es obligatorio.
 17. Mover contrato/orden del resumen oficial a configuración del proyecto.
@@ -155,5 +166,5 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 ## Traspaso
 
 - **Hecho:** contexto completo del código, arquitectura actual, flujo de datos, ruteo Excel, deuda técnica y hoja de ruta hacia Seguridad/Automatización/Optimización. Corregido el bug de “Site Work en blanco” por colisión de `item_id` (IDs seguros + reparación de proyectos legados + guard de UI). Creado el motor puro `core/calc_engine.py`, el extractor `tools/golden_extract.py` y el test `tools/test_calc_golden.py`; el motor reproduce el libro (Base Bid y total general exactos). `Calculator` ahora delega en el motor, por lo que UI y exportador ya lo usan sin cambiar el layout. Parser del PDF corregido (1.160 ítems) con caché versionado e invalidación por `mtime`.
-- **Mal o pendiente:** la cobertura por ítem ya existe y pasa 7 tests con un PDF sintético; en la corrida real el único punto débil es “SUBBASE GRANULAR” con score 0.40, que requiere revisar el hint o el ítem; los esquemas especiales (Personal, Equipos, Transporte, Maquinaria, Material Obra Civil) todavía tienen sus propios totales; no hay tests en CI; el build sigue conteniendo `.env`; la validación de membresía sigue en cliente; queda pendiente alinear las 2 secciones fijas en “Nuevo Proyecto”.
+- **Mal o pendiente:** en la corrida real el único punto débil de cobertura es “SUBBASE GRANULAR” con score 0.40, que requiere revisar el hint o el ítem; los esquemas especiales (Personal, Equipos, Transporte, Maquinaria, Material Obra Civil) todavía tienen sus propios totales; no hay tests en CI; el build sigue conteniendo `.env`; la validación de membresía sigue en cliente; faltan los botones “Bidding Schedule” y “Breakdown”.
 - **Siguiente paso:** ajustar el hint de “SUBBASE GRANULAR” o aceptar el candidato tras revisión, y luego unificar los totales de los esquemas especiales. La Etapa 2 (seguridad) queda pendiente de retomar después.

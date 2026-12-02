@@ -70,6 +70,9 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 # Cobertura PDF por ítem con fixture sintético (7 tests)
 .\.venv\Scripts\python.exe tools\test_pdf_coverage.py
 
+# Secciones fijas: creación, migración, bloqueo y plantillas (9 tests)
+.\.venv\Scripts\python.exe tools\test_fixed_sections.py
+
 # Regenerar el golden desde el libro (solo si cambia el libro fuente)
 .\.venv\Scripts\python.exe tools\golden_extract.py
 
@@ -135,13 +138,13 @@ Toda licitación usa **siempre** estas dos secciones base:
 | 1.0 | `bb_clearing` | Clearing & Grubbing | **Fija**: siempre presente, no se elimina. |
 | 2.0 | `bb_sitework` | Site Work | **Fija**: siempre presente, no se elimina. |
 
-Las demás secciones son **variables por proyecto** y se agregan/eligen según la licitación. Las precargadas en `ProjectState.DEFAULT_SECTIONS` son solo una referencia de arranque (Vertical Construction, Design After Award, Interiors Package), no una obligación.
+Las demás secciones son **variables por proyecto** y se agregan/eligen según la licitación. `ProjectState.DEFAULT_SECTIONS` contiene **solo** las 2 fijas; las variables se crean al confirmar “Nuevo Proyecto”.
 
 Consecuencia de diseño:
 
 - El **sidebar** inicia con las 2 fijas (intencional, no es un bug).
 - `ProjectState` precarga 5 por defecto; al crear un proyecto nuevo, el diálogo reemplaza la lista por lo que el usuario seleccione.
-- **Pendiente de alinear:** el diálogo “Nuevo Proyecto” hoy permite desmarcar las 2 fijas. Debe forzarlas (preseleccionadas y no desmarcables) y limpiar de `ProjectState` cualquier sección variable precargada que no corresponda.
+- **Implementado 2026-12-01:** el diálogo “Nuevo Proyecto” muestra las 2 fijas preseleccionadas y deshabilitadas, y `_confirm` las incluye siempre. `ProjectState.reset_sections()` recrea la lista con las fijas + variables elegidas; `ensure_fixed_sections()` migra `.apjson` legados. Cubierto por `tools/test_fixed_sections.py`.
 
 ### Módulos duplicados / no usados
 
@@ -356,7 +359,7 @@ Objetivo: que las tareas repetibles se ejecuten con un comando y fallen de forma
 | # | Problema | Archivo | Impacto | Estado |
 |---|---|---|---|---|
 | 1 | `item_id` se generaba con `len(items)` y colisionaba al borrar un ítem intermedio, dejando la sección en blanco (`TclError` en el `Treeview`). | `core/project_state.py`, `ui/views/section_view.py` | Alto: rompía la vista de la sección. | **Resuelto 2026-11-30**: ID seguro, `ensure_unique_item_ids()` al cargar/abrir y guard de error en UI. |
-| 2 | “Nuevo Proyecto” no fuerza las 2 secciones fijas (hoy se pueden desmarcar) y `ProjectState` precarga 5 por defecto. | `ui/main_window.py`, `core/project_state.py` | Medio: puede omitirse una sección obligatoria. | Pendiente |
+| 2 | “Nuevo Proyecto” no fuerza las 2 secciones fijas y `ProjectState` precargaba 5 por defecto. | `ui/main_window.py`, `core/project_state.py` | Medio: puede omitirse una sección obligatoria. | **Resuelto 2026-12-01**: fijas bloqueadas, `reset_sections()`, migración y 9 tests. |
 | 3 | Los botones “Bidding Schedule” y “Breakdown” no tienen acción. | `ui/widgets/sidebar.py`, `ui/main_window.py` | Bajo/medio: funcionalidad muerta. | Pendiente |
 | 4 | No se puede abrir una sección sin PDF, aunque existan catálogos Excel. | `ui/main_window.py` | Medio: bloquea flujo alternativo. | Pendiente |
 | 5 | Contrato `W9127826SA002` y orden `SBA27001` hardcodeados. | `core/excel_exporter.py` | Alto: datos contractuales incorrectos. | Pendiente |
@@ -439,6 +442,9 @@ $env:AUTOMATICPLANT_AUTH="0"; .\.venv\Scripts\python.exe main.py
 
 # Cobertura PDF por ítem (fixture sintético)
 .\.venv\Scripts\python.exe tools\test_pdf_coverage.py
+
+# Secciones fijas y migración de proyectos legados
+.\.venv\Scripts\python.exe tools\test_fixed_sections.py
 
 # Smoke test de exportación
 .\.venv\Scripts\python.exe tools\test_export_sections.py

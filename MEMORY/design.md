@@ -35,18 +35,22 @@ Regla de negocio (requisito del cliente):
 - **Fijas, siempre presentes en toda licitación:** `Clearing & Grubbing` (`1.0`, id `bb_clearing`) y `Site Work` (`2.0`, id `bb_sitework`).
 - **Variables:** cualquier otra sección (`Vertical Construction`, `Design After Award`, `Interiors Package`, APUS, Base de Datos, DBA, Personal, Equipos, etc.) se elige por proyecto.
 
-Estado actual del código:
+Estado actual del código (actualizado 2026-12-01):
 
-- `ui/widgets/sidebar.py` arranca con las 2 fijas. Es intencional.
-- `core/project_state.py` precarga 5 en `DEFAULT_SECTIONS` (las 2 fijas + 3 variables de referencia).
-- El diálogo “Nuevo Proyecto” reemplaza la lista por la selección del usuario y hoy permite desmarcar las 2 fijas.
+- `core/project_state.py` define `FIXED_SECTIONS`, `FIXED_SECTION_IDS` y `FIXED_SECTION_LABELS`.
+- `DEFAULT_SECTIONS` contiene **solo** las 2 fijas. Una sesión vacía arranca únicamente con ellas.
+- `reset_sections(selected_labels, bid_names)` recrea el proyecto con las 2 fijas (siempre en `Base Bid`) más las variables elegidas, sin duplicados y repartiendo las variables round-robin entre los BID Options.
+- `ensure_fixed_sections()` migra proyectos legados que no tenían las fijas al cargar `.apjson`.
+- `remove_section()` devuelve `False` y no elimina si la sección tiene `locked=True`.
+- El diálogo “Nuevo Proyecto” muestra las fijas preseleccionadas, deshabilitadas y rotuladas “(fija)”; `_confirm` las incluye siempre.
+- `load_templates_from_pdf()` carga plantillas solo en `FIXED_SECTION_IDS`.
 
-Contrato deseado:
+Contrato:
 
 1. Las 2 fijas se crean siempre, con `locked=True`, sin pasar por el checkbox de selección.
 2. El resto de secciones se agrega solo si el usuario las marca.
-3. `ProjectState` no debe precargar secciones variables al crear un proyecto nuevo; la precarga de 5 queda solo como valor inicial de la sesión vacía o se elimina.
-4. El sidebar y `ProjectState.sections` deben reflejar la misma lista después de crear/abrir un proyecto.
+3. `ProjectState` no precarga secciones variables al crear un proyecto nuevo.
+4. El sidebar y `ProjectState.sections` reflejan la misma lista después de crear/abrir un proyecto.
 
 ## 4. Contrato del ítem
 

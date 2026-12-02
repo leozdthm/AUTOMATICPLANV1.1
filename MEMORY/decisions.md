@@ -17,7 +17,7 @@
 
 - **Modelo financiero:** se mantiene la fórmula actual `CD + AIU + financiación`, con parámetros por proyecto. Motivo: es la regla de negocio vigente. Descartado: cambiar la fórmula sin confirmación del negocio. **Pendiente:** unificar redondeos y totales entre UI y Excel.
 
-- **Secciones fijas vs. variables:** toda licitación parte **siempre** de `Clearing & Grubbing` (1.0) y `Site Work` (2.0); son fijas, no se eliminan y no deben poder desmarcarse. Las demás secciones (Vertical Construction, Design After Award, Interiors Package, APUS, Base de Datos, DBA, Personal, Equipos, etc.) son variables y se eligen por proyecto. Motivo: es requisito explícito del cliente; las dos primeras son comunes a todas las licitaciones. Descartado: tratar las 5 secciones de `DEFAULT_SECTIONS` como obligatorias. **Deuda:** el diálogo “Nuevo Proyecto” hoy permite desmarcar las fijas y `ProjectState` precarga 3 variables de referencia.
+- **Secciones fijas vs. variables:** toda licitación parte **siempre** de `Clearing & Grubbing` (1.0) y `Site Work` (2.0); son fijas, no se eliminan y no deben poder desmarcarse. Las demás secciones (Vertical Construction, Design After Award, Interiors Package, APUS, Base de Datos, DBA, Personal, Equipos, etc.) son variables y se eligen por proyecto. Motivo: es requisito explícito del cliente; las dos primeras son comunes a todas las licitaciones. Descartado: tratar las 5 secciones de `DEFAULT_SECTIONS` como obligatorias. **Deuda:** el diálogo “Nuevo Proyecto” hoy permite desmarcar las fijas y `ProjectState` precarga 3 variables de referencia. **Actualizado 2026-12-01:** resuelto; ver “Secciones fijas obligatorias”.
 
 - **Memoria del proyecto:** `AGENTS.md` + `MEMORY/context.md`, `design.md`, `progress.md` y `decisions.md` son la fuente de contexto para agentes y personas. Motivo: evitar que cada sesión redescubra la arquitectura y las reglas. Descartado: documentación dispersa solo en comentarios o en la cabeza del desarrollador.
 
@@ -62,6 +62,16 @@
 - **Formato de precios del PDF:** `core/pdf_engine.py` acepta formato US (`1,234.56`), ES (`1.234,56`) y enteros. El separador decimal es el último que aparece. Motivo: el 88% de las líneas perdidas eran precios con separador de miles. Descartado: asumir un solo formato y descartar la línea.
 
 - **Caché del PDF:** el caché guarda `version` del parser y se invalida si el PDF es más nuevo que el caché. Los cachés viejos con formato de lista se descartan y se re-extrae. Motivo: un cambio de parser no puede quedar oculto por un caché viejo. Descartado: borrar el caché manualmente en cada actualización.
+
+## 2026-12-01 — Secciones fijas obligatorias
+
+- **Modelo de secciones:** `ProjectState` ya no precarga variables. `DEFAULT_SECTIONS` contiene solo `Clearing & Grubbing` (1.0) y `Site Work` (2.0), ambas `locked=True`. Motivo: son requisito del cliente y deben existir en toda licitación. Descartado: dejar 3 variables “de referencia” que el usuario podía confundir con obligatorias.
+
+- **Creación de proyecto:** `reset_sections()` es la única vía para armar la lista al confirmar “Nuevo Proyecto”: fijas primero, siempre en `Base Bid`, luego variables deduplicadas por label y repartidas round-robin entre los BID Options. Motivo: una sola fuente de verdad evita que la UI y `ProjectState` diverjan. Descartado: repetir la lógica de reparto en `main_window`.
+
+- **Migración:** `load()` llama a `ensure_fixed_sections()` después de leer el `.apjson`. Motivo: proyectos guardados con la versión anterior pueden no tener las fijas y romper el flujo obligatorio. Descartado: rechazar proyectos legados o pedir al usuario que los recree.
+
+- **Bloqueo:** `remove_section()` devuelve `False` si `locked`; la UI conserva su aviso. Motivo: el candado debe vivir en el dominio, no solo en el botón del sidebar.
 
 ## 2026-12-01 — Cobertura PDF por ítem
 

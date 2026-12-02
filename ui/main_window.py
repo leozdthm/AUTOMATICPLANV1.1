@@ -7,6 +7,7 @@ import threading
 import os
 
 from core import PDFEngine, Calculator, ProjectState
+from core.project_state import FIXED_SECTION_LABELS
 from ui.theme import BG, SURFACE, BORDER, PRIMARY, PRIMARY_HOVER, TEXT
 from core.excel_exporter import export_to_excel
 from ui.views.section_view import SectionView
@@ -269,30 +270,19 @@ class MainWindow(ctk.CTk):
             old_engine = self.pdf_engine
             # create fresh project and populate sections selected in the dialog
             self.project = ProjectState()
-            # reset default sections so only selected ones are used
-            self.project.sections = []
-            self.project.items = {}
-            self.project._section_counter = 1
 
             self.project.project_name   = dialog.result["name"]
             self.project.project_number = dialog.result["number"]
             self.project.location       = dialog.result["location"]
             self.project.client         = dialog.result["client"]
 
-            # Determine how to assign selected sections to bids
             selected_sections = dialog.result.get("sections", [])
             has_bid = dialog.result.get("has_bid", False)
             bid_names = dialog.result.get("bid_names", []) or []
-
-            if has_bid and len(bid_names) > 0:
-                # distribute sections across the named Bid Options (round-robin)
-                for idx, sec_label in enumerate(selected_sections):
-                    bid_label = bid_names[idx % len(bid_names)]
-                    self.project.add_section(bid=bid_label, label=sec_label)
-            else:
-                # no bid options: put all sections under Base Bid
-                for sec_label in selected_sections:
-                    self.project.add_section(bid="Base Bid", label=sec_label)
+            self.project.reset_sections(
+                selected_sections,
+                bid_names if has_bid and bid_names else None,
+            )
             self.lbl_project.configure(
                 text=f"{dialog.result['number']} — {dialog.result['name']}")
             self.calculator = Calculator(
@@ -451,7 +441,7 @@ class NewProjectDialog(ctk.CTkToplevel):
 
         # --- Accordion: Secciones ---
         self.sections_frame = ctk.CTkFrame(container, fg_color="#FEFEFF", corner_radius=8, border_width=1, border_color="#E2E8F0")
-        self._make_section_header(container, "Secciones del proyecto", self.sections_frame, "Selecciona las secciones que aplican al proyecto (recomendado)")
+        self._make_section_header(container, "Secciones del proyecto", self.sections_frame, "Clearing & Grubbing y Site Work son fijas; marca las demás que apliquen")
         # do not expand this frame to fill all remaining space — keep room for BID + footer
         self.sections_frame.pack(fill="both", pady=(6, 10))
 
@@ -475,8 +465,14 @@ class NewProjectDialog(ctk.CTkToplevel):
         scroll.grid_columnconfigure(0, weight=1)
         self.section_vars = {}
         for name in recommended:
-            var = ctk.BooleanVar(value=False)
-            cb = ctk.CTkCheckBox(scroll, text=name, variable=var, onvalue=True, offvalue=False)
+            is_fixed = name in FIXED_SECTION_LABELS
+            var = ctk.BooleanVar(value=is_fixed)
+            cb = ctk.CTkCheckBox(
+                scroll,
+                text=f"{name} (fija)" if is_fixed else name,
+                variable=var, onvalue=True, offvalue=False,
+                state="disabled" if is_fixed else "normal",
+            )
             cb.pack(anchor="w", pady=6)
             self.section_vars[name] = var
 
@@ -573,7 +569,10 @@ class NewProjectDialog(ctk.CTkToplevel):
 
         location = self.entries['location'].get().strip()
         client = self.entries['client'].get().strip()
-        selected_sections = [s for s, v in self.section_vars.items() if v.get()]
+        selected_sections = [
+            name for name, var in self.section_vars.items()
+            if name in FIXED_SECTION_LABELS or var.get()
+        ]
         has_bid = bool(self.has_bid_var.get())
         bid_count = int(self.bid_count.get()) if self.bid_count.get().isdigit() else 0
         # collect bid option names (if any)

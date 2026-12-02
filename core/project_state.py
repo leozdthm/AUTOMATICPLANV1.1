@@ -11,14 +11,17 @@ from core.templates import get_template
 from core.cost_library import CostLibrary
 
 
-# Secciones base por defecto (plantilla)
-DEFAULT_SECTIONS = [
-    {"id": "bb_clearing",   "bid": "Base Bid",   "label": "Clearing & Grubbing",    "num": "1.0", "locked": True},
-    {"id": "bb_sitework",   "bid": "Base Bid",   "label": "Site Work",               "num": "2.0", "locked": True},
-    {"id": "bb_vertical",   "bid": "Base Bid",   "label": "Vertical Construction",   "num": "3.0", "locked": True},
-    {"id": "bb_design",     "bid": "Base Bid",   "label": "Design After Award",      "num": "4.0", "locked": True},
-    {"id": "bo1_interiors", "bid": "Bid Option 1", "label": "Interiors Package",     "num": "5.0", "locked": True},
+# Secciones fijas: requisito del cliente, presentes en toda licitacion.
+FIXED_SECTIONS = [
+    {"id": "bb_clearing", "bid": "Base Bid", "label": "Clearing & Grubbing", "num": "1.0", "locked": True},
+    {"id": "bb_sitework", "bid": "Base Bid", "label": "Site Work",           "num": "2.0", "locked": True},
 ]
+FIXED_SECTION_IDS = tuple(s["id"] for s in FIXED_SECTIONS)
+FIXED_SECTION_LABELS = tuple(s["label"] for s in FIXED_SECTIONS)
+
+# Secciones iniciales de una sesion vacia: solo las fijas. Las variables se
+# eligen por proyecto en el dialogo "Nuevo Proyecto".
+DEFAULT_SECTIONS = [s.copy() for s in FIXED_SECTIONS]
 
 
 class ProjectState:
@@ -106,9 +109,9 @@ class ProjectState:
             return 0
 
         added = 0
-        for section_id in [s["id"] for s in self.sections[:2]]:
+        for section_id in FIXED_SECTION_IDS:
             if section_id not in self.items:
-                self.items[section_id] = []
+                continue
 
             existing_descs = {it["description"] for it in self.items[section_id] if it.get("is_template")}
 
@@ -149,6 +152,48 @@ class ProjectState:
     # Secciones
     # ------------------------------------------------------------------
 
+    def reset_sections(self, selected_labels=None, bid_names=None) -> list:
+        """Reinicia el proyecto con las 2 fijas mas las variables elegidas.
+
+        Las secciones fijas siempre van a ``Base Bid`` y conservan sus ids y
+        numeracion canonicos. Las variables se reparten round-robin entre los
+        ``bid_names`` recibidos. Retorna las secciones creadas.
+        """
+        self.sections = [s.copy() for s in FIXED_SECTIONS]
+        self.items = {s["id"]: [] for s in self.sections}
+        self._section_counter = len(self.sections) + 1
+
+        fixed_labels = {label.casefold() for label in FIXED_SECTION_LABELS}
+        bids = [bid for bid in (bid_names or []) if bid]
+        seen = set(fixed_labels)
+        variable_index = 0
+
+        for raw_label in selected_labels or []:
+            label = (raw_label or "").strip()
+            if not label or label.casefold() in seen:
+                continue
+            seen.add(label.casefold())
+            bid = bids[variable_index % len(bids)] if bids else "Base Bid"
+            self.add_section(bid=bid, label=label)
+            variable_index += 1
+
+        return list(self.sections)
+
+    def ensure_fixed_sections(self) -> int:
+        """Agrega las fijas faltantes en proyectos legados. Retorna cuantas agrego."""
+        existing = {s.get("id") for s in self.sections}
+        added = 0
+        for index, fixed in enumerate(FIXED_SECTIONS):
+            if fixed["id"] in existing:
+                continue
+            section = fixed.copy()
+            section["bid"] = "Base Bid"
+            self.sections.insert(min(index, len(self.sections)), section)
+            self.items.setdefault(section["id"], [])
+            existing.add(section["id"])
+            added += 1
+        return added
+
     def add_section(self, bid: str, label: str) -> str:
         """Agrega una sección personalizada. Retorna su id."""
         section_id = f"custom_{self._section_counter}_{label[:8].lower().replace(' ', '_')}"
@@ -164,9 +209,13 @@ class ProjectState:
         self.items[section_id] = []
         return section_id
 
-    def remove_section(self, section_id: str):
+    def remove_section(self, section_id: str) -> bool:
+        section = self.get_section(section_id)
+        if section.get("locked"):
+            return False
         self.sections = [s for s in self.sections if s["id"] != section_id]
         self.items.pop(section_id, None)
+        return True
 
     def get_section(self, section_id: str) -> dict:
         for s in self.sections:
@@ -474,6 +523,9 @@ class ProjectState:
             self.pdf_path = data.get("pdf_path", "")
             self.templates_loaded = data.get("templates_loaded", False)
             self._section_counter = data.get("_section_counter", max(3, len(self.sections) + 1))
+            added_fixed = self.ensure_fixed_sections()
+            if added_fixed:
+                print(f"[ProjectState] Agregadas {added_fixed} secciones fijas faltantes.")
             fixed = self.ensure_unique_item_ids()
             if fixed:
                 print(f"[ProjectState] Reparados {fixed} item_id duplicados al cargar.")
