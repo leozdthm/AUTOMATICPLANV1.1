@@ -6,25 +6,35 @@ copy fallback in future (xlwings) but not required for basic style fidelity.
 """
 from copy import copy
 
+import logging
+
 from openpyxl import load_workbook
 from openpyxl.cell.cell import MergedCell
 from openpyxl.utils import get_column_letter
 
+logger = logging.getLogger(__name__)
+
 
 def _copy_column_widths(src_ws, dst_ws):
+    failed = 0
     for col, dim in src_ws.column_dimensions.items():
         try:
             dst_ws.column_dimensions[col].width = dim.width
         except Exception:
-            pass
+            failed += 1
+    if failed:
+        logger.warning("No se copiaron %s anchos de columna de la plantilla", failed)
 
 
 def _copy_row_heights(src_ws, dst_ws):
+    failed = 0
     for idx, dim in src_ws.row_dimensions.items():
         try:
             dst_ws.row_dimensions[idx].height = dim.height
         except Exception:
-            pass
+            failed += 1
+    if failed:
+        logger.warning("No se copiaron %s altos de fila de la plantilla", failed)
 
 
 def _sanitize_sheet_name(name: str) -> str:
@@ -63,13 +73,17 @@ def copy_sheet_from_template(template_path: str, template_sheet: str, dest_wb, n
     _copy_row_heights(src, dst)
 
     # copy merged cells
+    merge_failures = 0
     for merged in src.merged_cells.ranges:
         try:
             dst.merge_cells(str(merged))
         except Exception:
-            pass
+            merge_failures += 1
+    if merge_failures:
+        logger.warning("No se copiaron %s celdas combinadas de la plantilla", merge_failures)
 
     # copy cells (value + style)
+    style_failures = 0
     for row in src.iter_rows():
         for cell in row:
             if isinstance(cell, MergedCell):
@@ -85,13 +99,22 @@ def copy_sheet_from_template(template_path: str, template_sheet: str, dest_wb, n
                     new_cell.protection = copy(cell.protection)
                     new_cell.alignment = copy(cell.alignment)
                 except Exception:
-                    # ignore style copy errors
-                    pass
+                    style_failures += 1
+    if style_failures:
+        logger.warning("No se copiaron los estilos de %s celdas de la plantilla", style_failures)
 
     # copy row dimension heights already done; copy sheet view settings
     try:
-        dst.sheet_view = src.sheet_view
+        src_view = src.sheet_view
+        dst_view = dst.sheet_view
+        for attr in (
+            "showGridLines", "showRowColHeaders", "showColumnHeaders",
+            "zoomScale", "zoomScaleNormal", "rightToLeft", "tabSelected",
+        ):
+            value = getattr(src_view, attr, None)
+            if value is not None:
+                setattr(dst_view, attr, value)
     except Exception:
-        pass
+        logger.warning("No se pudo copiar la vista de hoja de la plantilla", exc_info=True)
 
     return dst

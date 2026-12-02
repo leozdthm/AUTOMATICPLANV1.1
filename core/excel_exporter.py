@@ -4,6 +4,7 @@ Genera el archivo Excel final con Resumen (formato oficial), Bidding Schedule y 
 """
 
 from copy import copy
+import logging
 
 from openpyxl import Workbook
 from openpyxl.cell.cell import MergedCell
@@ -14,6 +15,8 @@ from os import path
 
 # template manager
 from core.excel_template_manager import copy_sheet_from_template
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------
@@ -701,7 +704,11 @@ def _build_section_sheet(wb, section, items):
                     wb, section, items, sname, template_path, template_name
                 )
             except Exception:
-                pass
+                logger.warning(
+                    "No se pudo usar la plantilla de catalogo %s para '%s'; "
+                    "se genera una hoja generica.",
+                    template_path, section.get("label", ""), exc_info=True,
+                )
 
     if 'DESIGN AFTER AWARD' in label or 'INTERIOR PACKAGE' in label:
         tpl_path = path.join('data', '0-Hato Rincon HAP 83012(CL-3-6-26).xlsx')
@@ -719,7 +726,11 @@ def _build_section_sheet(wb, section, items):
                     wb, section, items, sname, tpl_path
                 )
             except Exception:
-                pass
+                logger.warning(
+                    "No se pudo usar la plantilla %s para la seccion '%s'; "
+                    "se usa la hoja generica.",
+                    tpl_path, section.get("label", ""), exc_info=True,
+                )
 
     # If this section is the MAT CAMPAMENT example, copy template sheet (always prefer template)
     if 'MAT' in label and 'CAMP' in label:
@@ -731,8 +742,11 @@ def _build_section_sheet(wb, section, items):
                 _populate_mat_campament_sheet(ws, items)
                 return ws
             except Exception:
-                # fallback to normal sheet if copy fails
-                pass
+                logger.warning(
+                    "No se pudo copiar la plantilla MAT CAMPAMENT %s; "
+                    "se usa la hoja generica.",
+                    tpl_path, exc_info=True,
+                )
 
     if 'PERSONAL' in label or 'COSTOS PERSONAL' in label:
         return _build_personal_sheet(wb, section, items, sname)

@@ -55,6 +55,12 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 - Se creó `tools/test_export_header.py`: **4 tests OK** (defaults, override, fallback y persistencia). El export smoke conserva F1/F2 históricos.
 - Falta que negocio confirme el contrato/orden correctos por proyecto; la app ya no exige tocar código para cambiarlos.
 
+### V1.1 — errores de exportación visibles (2026-12-01)
+
+- `core/excel_template_manager.py`: los fallos al copiar anchos, altos, merges, estilos y vista de hoja ahora se cuentan y se registran con `logging.warning`; se corrigió la copia de `sheet_view`, que antes fallaba en silencio (`property has no setter`).
+- `core/excel_exporter.py`: los 3 fallbacks a hoja genérica (catálogo, plantilla Hato Rincón y MAT CAMPAMENT) registran la sección y la plantilla que fallaron.
+- Verificado: `test_export_sections.py` genera las 6 hojas sin el `AttributeError` previo; `test_calc_golden.py` PASS; `compileall` OK.
+
 ## Etapas
 
 - [x] **0. Línea base V1.0** — commit `03502fc` (2026-11-30)
@@ -83,7 +89,7 @@ Hoy se creó la **línea base documental** (`AGENTS.md` y `MEMORY/`) y se corrig
 9. Validar plantillas y catálogos antes de exportar, con mensaje claro si falta un archivo.
 10. Versionar un script de build Nuitka reproducible.
 11. Configurar CI: compilación, tests, export de humo y chequeo de secretos.
-12. Reemplazar `except Exception: pass` por logging y errores visibles.
+12. Reemplazar `except Exception: pass` por logging y errores visibles. **Parcial 2026-12-01:** `core/excel_template_manager.py` y los fallbacks de `core/excel_exporter.py` ya registran con `logging.warning(..., exc_info=True)`; faltan los `except` de la UI.
 
 ### Bugs y deuda técnica
 
