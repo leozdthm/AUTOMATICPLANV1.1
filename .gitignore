@@ -1,0 +1,21 @@
+# --- Entorno ---
+.venv/
+__pycache__/
+*.py[cod]
+
+# --- Configuracion y secretos ---
+.env
+.env.*
+!.env.example
+
+# --- Datos pesados o de cliente: no versionar ---
+data/*.pdf
+data/*_cache.json
+data/out*.xlsx
+data/*_check.xlsx
+
+# --- Artefactos de build ---
+/*.xlsx
+build/
+AutomaticPlant/build/
+*.dist/
